@@ -66,7 +66,8 @@ ${StrLoc}
 !define UNINSTALLERSIGNCOMMAND "{{uninstaller_sign_cmd}}"
 !define ESTIMATEDSIZE "{{estimated_size}}"
 !define STARTMENUFOLDER "{{start_menu_folder}}"
-!searchreplace WEBVIEW2LOADERSRCPATH "${MAINBINARYSRCPATH}" "\${MAINBINARYNAME}.exe" "\WebView2Loader.dll"
+; No path separator here: it is "/" when the installer is built on Linux.
+!searchreplace WEBVIEW2LOADERSRCPATH "${MAINBINARYSRCPATH}" "${MAINBINARYNAME}.exe" "WebView2Loader.dll"
 
 !macro ReadWebView2RuntimeVersion RESULT
   StrCpy ${RESULT} ""

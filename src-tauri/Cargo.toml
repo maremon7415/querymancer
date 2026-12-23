@@ -2,7 +2,8 @@
 name = "dbx"
 version = "0.6.84"
 description = "Open-source database management tool"
-authors = ["skyler"]
+# The packages show this as their maintainer. DBX, which this app is built on, is by skyler.
+authors = ["Querymancer"]
 license = "Apache-2.0"
 repository = ""
 edition = "2021"

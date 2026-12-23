@@ -37,6 +37,7 @@
   "bundle": {
     "active": true,
     "category": "DeveloperTool",
+    "publisher": "Querymancer",
     "targets": "all",
     "createUpdaterArtifacts": false,
     "fileAssociations": [
