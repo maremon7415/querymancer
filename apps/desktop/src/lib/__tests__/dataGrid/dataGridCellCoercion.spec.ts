@@ -1,6 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { coerceDataGridCellValue, dataGridCellDisplayText, dataGridCellEditorText } from "@/lib/dataGrid/dataGridCellCoercion";
-import { binaryCellClipboardText, canDownloadBinaryCellValue, parseBinaryCellBytes } from "@/lib/dataGrid/binaryCellDownload";
+import { binaryCellClipboardText, binaryCellDisplayText, canDownloadBinaryCellValue, parseBinaryCellBytes } from "@/lib/dataGrid/binaryCellDownload";
 
 describe("dataGridCellEditorText", () => {
   it("decodes hex-encoded ASCII UUID values to readable UUID strings in uuid columns (#12911)", () => {
@@ -568,5 +568,18 @@ describe("canDownloadBinaryCellValue and parseBinaryCellBytes", () => {
     expect(varbinaryBytes).not.toBeNull();
     expect(varbinaryBytes?.length).toBe(36);
     expect(new TextDecoder().decode(varbinaryBytes!)).toBe("01a057bf-2bbd-70a6-b3c3-56eb409a0f95");
+  });
+});
+
+describe("guessing Chinese text in binary cells", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("does not happen when the app is shown in another language", () => {
+    const show = (lang: string) => {
+      vi.stubGlobal("document", { documentElement: { lang } });
+      return [binaryCellDisplayText("0xdeadbeef", "varbinary(4)", undefined, "mysql"), binaryCellClipboardText("0xdeadbeef", "varbinary(4)", "mysql")];
+    };
+    expect(show("en")).toEqual(["VARBINARY [4 bytes]", null]);
+    expect(show("zh-CN")).toEqual(["蕲撅", "蕲撅"]);
   });
 });

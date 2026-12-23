@@ -5189,7 +5189,7 @@ function applyConnectionUrlToForm(input: string): boolean {
       h2ConnectionMode.value = h2ConnectionModeForConfig(form.value);
     }
     if (!form.value.name.trim()) {
-      form.value.name = parsed.database || parsed.host || parsed.driverLabel;
+      form.value.name = connectionNameFromUrl(parsed);
     }
     resetTestState();
     appliedConnectionUrlInput.value = input.trim();
@@ -5348,10 +5348,16 @@ function dremioUrlParamString(value: string) {
   return value.slice(queryStart + 1, fragmentStart < 0 ? undefined : fragmentStart);
 }
 
+// A Redis URL names its database by number ("0"), which says nothing in the sidebar.
+function connectionNameFromUrl({ database, host, driverLabel }: { database?: string; host?: string; driverLabel: string }): string {
+  return (/^\d+$/.test(database ?? "") ? host : database || host) || driverLabel;
+}
+
 function generateConnectionName(): string {
   const label = selectedProfile().label;
-  const rand = Math.random().toString(36).slice(2, 6);
-  return `${label}_${rand}`;
+  // SQLite and other file databases keep their path in the host field.
+  const file = /[\\/]([^\\/]+)$/.exec(form.value.host)?.[1];
+  return file || `${label}_${Math.random().toString(36).slice(2, 6)}`;
 }
 
 function normalizeTransportLayersForSubmit(config: LegacyConnectionConfig) {
@@ -6984,7 +6990,7 @@ function applyConnectionDraftToForm(draft: ConnectionDeepLinkDraft): boolean {
   if (draft.name?.trim()) {
     form.value.name = draft.name.trim();
   } else if (!form.value.name.trim()) {
-    form.value.name = draft.database || draft.host || draft.driverLabel;
+    form.value.name = connectionNameFromUrl(draft);
   }
   dialogStep.value = "config";
   configTab.value = "connection";

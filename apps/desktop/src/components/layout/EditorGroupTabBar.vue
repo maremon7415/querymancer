@@ -957,7 +957,7 @@ function tabConnectionLabel(tab: QueryTab) {
 function tabConnectionTargetLabel(tab: QueryTab) {
   const connection = connectionStore.getConfig(tab.connectionId);
   const host = connection?.host.trim();
-  return connection && host ? `${host}:${connection.port}` : tab.detachedConnectionName || tab.connectionId;
+  return connection && host ? (connection.port ? `${host}:${connection.port}` : host) : tab.detachedConnectionName || tab.connectionId;
 }
 
 function databaseTabGroupBaseLabel(tab: QueryTab) {

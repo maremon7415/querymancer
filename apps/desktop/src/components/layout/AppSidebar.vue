@@ -82,7 +82,7 @@ const activeConnectionEndpoint = computed(() => {
   const connection = activeWindowConnection.value;
   if (!connection) return "";
   const host = connection.host?.trim();
-  return host ? `${host}:${connection.port}` : "";
+  return host && connection.port ? `${host}:${connection.port}` : (host ?? "");
 });
 const connectionIdSet = computed(() => new Set(connectionStore.connections.map((connection) => connection.id)));
 const allConnectionIds = computed(() => connectionStore.connections.map((connection) => connection.id));

@@ -1,6 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Sinduk",
+  "mainBinaryName": "sinduk",
   "version": "0.6.84",
   "identifier": "io.github.sinduk.desktop",
   "build": {
@@ -65,7 +66,11 @@
         "desktopTemplate": "linux/DBX.desktop"
       },
       "rpm": {
-        "desktopTemplate": "linux/DBX.desktop"
+        "desktopTemplate": "linux/DBX.desktop",
+        "compression": {
+          "type": "zstd",
+          "level": 3
+        }
       }
     },
     "macOS": {

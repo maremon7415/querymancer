@@ -75,6 +75,7 @@ import {
   type ElasticsearchQueryType,
 } from "@/lib/app/documentStoreProvider";
 import {
+  documentStorePreviewText,
   formatDocumentStoreIdLabel,
   isDocumentStoreIdentityField,
   normalizeDocumentStoreRouting,
@@ -2885,15 +2886,6 @@ function nextPage() {
   void load();
 }
 
-function docPreview(doc: JsonRecord): string {
-  const id = formatDocumentStoreIdLabel(doc._id, documentStoreProvider.value.kind);
-  const keys = Object.keys(doc)
-    .filter((k) => k !== "_id")
-    .slice(0, 3);
-  const preview = keys.map((k) => `${k}: ${stringifyDocumentStoreValue(doc[k], documentStoreProvider.value.kind).substring(0, 30)}`).join(", ");
-  return `${id} - ${preview}`;
-}
-
 async function copyDocument() {
   try {
     await copyToClipboard(editJson.value);
@@ -3735,7 +3727,10 @@ defineExpose({ focusSearch });
         <div class="h-full flex flex-col overflow-hidden">
           <div class="flex-1 overflow-y-auto">
             <div v-for="(doc, idx) in documents" :key="idx" class="px-3 py-1.5 border-b text-xs font-mono cursor-pointer hover:bg-accent/50 flex items-center gap-2 group" :class="{ 'bg-accent': selectedIdx === idx }" @click="selectDoc(idx)">
-              <span class="truncate flex-1">{{ docPreview(doc) }}</span>
+              <span class="flex-1 min-w-0">
+                <span class="block truncate text-sm font-sans">{{ documentStorePreviewText(doc, documentStoreProvider.kind) }}</span>
+                <span class="block truncate text-muted-foreground">{{ formatDocumentStoreIdLabel(doc._id, documentStoreProvider.kind) }}</span>
+              </span>
               <Button variant="ghost" size="icon" class="h-5 w-5 opacity-0 group-hover:opacity-100 text-destructive shrink-0" :disabled="!documentStoreEditable" :title="documentStoreEditDisabledReason" @click.stop="requestDeleteDoc(idx)">
                 <Trash2 class="w-3 h-3" />
               </Button>

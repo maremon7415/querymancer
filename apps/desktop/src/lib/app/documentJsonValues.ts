@@ -51,8 +51,23 @@ export function serializeDocumentStoreId(value: unknown, kind: DocumentStoreKind
 
 export function formatDocumentStoreIdLabel(value: unknown, kind: DocumentStoreKind): string {
   if (value === null || value === undefined) return "";
-  if (typeof value === "object") return stringifyDocumentStoreValue(value, kind);
+  if (typeof value === "object") return (kind === "mongodb" && extendedJsonText(value)) || stringifyDocumentStoreValue(value, kind);
   return String(value);
+}
+
+/** The text inside a one-key Extended JSON value: {"$oid":"6b2b"} gives 6b2b. */
+function extendedJsonText(value: object): string | null {
+  const [entry, ...rest] = Object.entries(value);
+  return entry?.[0].startsWith("$") && !rest.length && typeof entry[1] === "string" ? entry[1] : null;
+}
+
+/** The first fields of a document as one readable line, without its id. */
+export function documentStorePreviewText(doc: Record<string, unknown>, kind: DocumentStoreKind): string {
+  return Object.entries(doc)
+    .filter(([key]) => key !== "_id")
+    .slice(0, 3)
+    .map(([key, value]) => `${key}: ${formatDocumentStoreIdLabel(value, kind).slice(0, 40)}`)
+    .join(", ");
 }
 
 /**

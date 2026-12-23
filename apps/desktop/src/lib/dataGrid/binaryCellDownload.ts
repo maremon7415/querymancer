@@ -390,7 +390,7 @@ export function binaryCellClipboardText(value: unknown, columnType?: string, dat
   }
   // BLOB 与 BYTEA 家族与显示/编辑路径共用同一闸门：只解严格 UTF-8，不参与 GBK 回退。
   if (editableBinary) return null;
-  return printableGbkText(binaryPreviewBytes(bytes, columnType));
+  return guessedGbkText(binaryPreviewBytes(bytes, columnType));
 }
 
 export function isBlobTextPreviewDatabase(databaseType?: DatabaseType): boolean {
@@ -423,7 +423,7 @@ function binaryCellTextPreviewBytes(bytes: Uint8Array, columnType?: string, data
   const utf8Text = binaryCellUtf8TextBytes(bytes, columnType);
   if (utf8Text !== null) return utf8Text;
   if (databaseType !== "mysql" || isBlobCellColumnType(columnType)) return null;
-  return printableGbkText(binaryPreviewBytes(bytes, columnType));
+  return guessedGbkText(binaryPreviewBytes(bytes, columnType));
 }
 
 function binaryCellUtf8TextBytes(bytes: Uint8Array, columnType?: string): string | null {
@@ -469,6 +469,12 @@ function printableGbkText(bytes: Uint8Array): string | null {
     if (codePoint >= 0xe000 && codePoint <= 0xf8ff) return null;
   }
   return text;
+}
+
+// Random bytes are often valid GBK (0xdeadbeef reads as two Chinese characters), so an app shown in another language does not guess it.
+function guessedGbkText(bytes: Uint8Array): string | null {
+  const language = globalThis.document?.documentElement.lang;
+  return !language || language.startsWith("zh") ? printableGbkText(bytes) : null;
 }
 
 function printableText(text: string): boolean {
