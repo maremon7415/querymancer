@@ -8245,28 +8245,6 @@ function openExternalUrl(url: string) {
                       <TooltipContent>{{ t("connection.parseConnectionUrl") }}</TooltipContent>
                     </Tooltip>
                   </div>
-                  <template v-if="generatedConnectionUrl">
-                    <Label :class="connectionLabelClass">{{ t("connection.generatedConnectionUrl") }}</Label>
-                    <div class="col-span-3 flex min-w-0 items-center gap-1">
-                      <Input :model-value="generatedConnectionUrl.text" class="min-w-0 flex-1" :aria-label="t('connection.generatedConnectionUrl')" data-connection-url-preview readonly />
-                      <Tooltip>
-                        <TooltipTrigger as-child>
-                          <Button type="button" variant="outline" size="icon" class="h-9 w-9 shrink-0" :aria-label="t(generatedConnectionUrl.label)" @click="copyGeneratedConnectionUrl()">
-                            <Copy class="h-4 w-4" />
-                          </Button>
-                        </TooltipTrigger>
-                        <TooltipContent>{{ t(generatedConnectionUrl.label) }}</TooltipContent>
-                      </Tooltip>
-                      <Tooltip v-if="generatedConnectionUrl.secretFormat">
-                        <TooltipTrigger as-child>
-                          <Button type="button" variant="outline" size="icon" class="h-9 w-9 shrink-0" :aria-label="t(generatedConnectionUrl.secretLabel)" @click="showConnectionUrlCopyConfirm = true">
-                            <KeyRound class="h-4 w-4" />
-                          </Button>
-                        </TooltipTrigger>
-                        <TooltipContent>{{ t(generatedConnectionUrl.secretLabel) }}</TooltipContent>
-                      </Tooltip>
-                    </div>
-                  </template>
                 </div>
                 <div v-if="form.db_type === 'zookeeper'" class="grid grid-cols-4 items-start gap-4">
                   <span />
@@ -8374,6 +8352,14 @@ function openExternalUrl(url: string) {
                         </SelectContent>
                       </Select>
                     </div>
+                  </div>
+                </div>
+
+                <div v-if="!isPluginConnection" class="grid grid-cols-4 items-center gap-4">
+                  <Label for="connection-production" :class="connectionLabelClass">{{ t("sinduk.productionTag") }}</Label>
+                  <div class="col-span-3 flex items-center gap-3">
+                    <Switch id="connection-production" :model-value="productionProtectionEnabled" aria-describedby="connection-production-hint" @update:model-value="setProductionProtectionEnabled" />
+                    <span id="connection-production-hint" class="text-xs leading-5 text-muted-foreground">{{ t("sinduk.productionHint") }}</span>
                   </div>
                 </div>
 
@@ -10780,6 +10766,29 @@ function openExternalUrl(url: string) {
                       </div>
                       <Switch id="connection-note-sidebar-visibility" v-model="showConnectionNotesInSidebar" :aria-label="t('connection.noteShowInSidebar')" />
                     </div>
+                  </div>
+                </div>
+
+                <div v-if="generatedConnectionUrl && !isPluginConnection && !isJdbcConnection && form.db_type !== 'nacos' && form.db_type !== 'consul' && form.db_type !== 'mq' && form.db_type !== 'salesforce'" class="grid grid-cols-4 items-center gap-4">
+                  <Label :class="connectionLabelClass">{{ t("connection.generatedConnectionUrl") }}</Label>
+                  <div class="col-span-3 flex min-w-0 items-center gap-1">
+                    <Input :model-value="generatedConnectionUrl.text" class="min-w-0 flex-1" :aria-label="t('connection.generatedConnectionUrl')" data-connection-url-preview readonly />
+                    <Tooltip>
+                      <TooltipTrigger as-child>
+                        <Button type="button" variant="outline" size="icon" class="h-9 w-9 shrink-0" :aria-label="t(generatedConnectionUrl.label)" @click="copyGeneratedConnectionUrl()">
+                          <Copy class="h-4 w-4" />
+                        </Button>
+                      </TooltipTrigger>
+                      <TooltipContent>{{ t(generatedConnectionUrl.label) }}</TooltipContent>
+                    </Tooltip>
+                    <Tooltip v-if="generatedConnectionUrl.secretFormat">
+                      <TooltipTrigger as-child>
+                        <Button type="button" variant="outline" size="icon" class="h-9 w-9 shrink-0" :aria-label="t(generatedConnectionUrl.secretLabel)" @click="showConnectionUrlCopyConfirm = true">
+                          <KeyRound class="h-4 w-4" />
+                        </Button>
+                      </TooltipTrigger>
+                      <TooltipContent>{{ t(generatedConnectionUrl.secretLabel) }}</TooltipContent>
+                    </Tooltip>
                   </div>
                 </div>
               </div>

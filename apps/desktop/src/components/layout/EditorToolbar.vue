@@ -673,8 +673,9 @@ defineExpose({
         <TooltipTrigger as-child>
           <Button
             :variant="activeTab.isExecuting ? 'destructive' : 'ghost'"
-            size="icon"
-            class="h-6 w-6"
+            size="sm"
+            class="h-6 shrink-0 gap-1 px-2 text-xs"
+            data-run-button
             :class="executeButtonClass"
             :disabled="activeTab.isCancelling || activeTab.isExplaining || (!activeTab.isExecuting && !hasExecutableSql)"
             @mousedown.prevent="onExecutePointerDown"
@@ -683,6 +684,7 @@ defineExpose({
             <Loader2 v-if="activeTab.isCancelling" class="h-3.5 w-3.5 animate-spin" />
             <Square v-else-if="activeTab.isExecuting" class="h-3.5 w-3.5 fill-current" />
             <Play v-else class="h-3.5 w-3.5" />
+            {{ t(activeTab.isExecuting ? "sinduk.stop" : "sinduk.run") }}
           </Button>
         </TooltipTrigger>
         <TooltipContent>{{ activeTab.isExecuting ? t("toolbar.stopQuery") : executeShortcutTooltip }}</TooltipContent>

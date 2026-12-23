@@ -68,6 +68,25 @@ pub struct UpdateInfo {
     pub promoted_from: Option<String>,
 }
 
+/// Sinduk has no release feed of its own yet, and upstream's packages would replace it with DBX,
+/// so an update check never contacts upstream and never finds an update.
+pub fn no_update_info(current_version: &str, channel: UpdateChannel) -> UpdateInfo {
+    UpdateInfo {
+        current_version: current_version.to_string(),
+        latest_version: current_version.to_string(),
+        update_available: false,
+        portable_mode: false,
+        manual_update_only: false,
+        release_name: String::new(),
+        release_url: String::new(),
+        release_notes: String::new(),
+        channel,
+        release_tag: String::new(),
+        is_promoted: false,
+        promoted_from: None,
+    }
+}
+
 pub async fn fetch_latest_release(locale: &str, source: crate::DownloadSource) -> Result<TauriRelease, String> {
     fetch_latest_release_for_channel(locale, source, UpdateChannel::Stable).await
 }

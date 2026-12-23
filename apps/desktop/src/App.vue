@@ -25,7 +25,8 @@ import { EDITOR_TOOLBAR_ACTIONS } from "@/components/layout/editorToolbarActions
 import AppDialogs from "@/components/layout/AppDialogs.vue";
 import McpSqlApprovalDialog from "@/components/mcp/McpSqlApprovalDialog.vue";
 import DetachedTabHeader from "@/components/layout/DetachedTabHeader.vue";
-import WelcomeScreen from "@/components/layout/WelcomeScreen.vue";
+import ConnectionIdentity from "@/components/sinduk/ConnectionIdentity.vue";
+import HomeScreen from "@/components/sinduk/HomeScreen.vue";
 import type { ConfigTab } from "@/components/connection/ConnectionDialog.vue";
 import { useConnectionStore } from "@/stores/connectionStore";
 import { useQueryStore } from "@/stores/queryStore";
@@ -219,7 +220,7 @@ import type { SqlExecutionOutcome } from "@/lib/sql/sqlExecutionOutcome";
 import { tabDisplayTitle } from "@/lib/tabs/tabPresentation";
 import { buildAppendedEditorSql, buildDeduplicatedAppendedEditorSql } from "@/lib/ai/aiSqlAppend";
 import { resolveAiSqlTargetTabId, type AiSqlApplyTargetMode } from "@/lib/ai/aiSqlTargetTab";
-import { assessProductionSql } from "@/lib/database/productionSafety";
+import { assessProductionSql, productionContextForDatabase } from "@/lib/database/productionSafety";
 import { normalizeSqlExecutionTarget, sqlExecutionTargetCapabilities } from "@/lib/database/sqlExecutionTargetCapabilities";
 import { buildHistoryAiAnalysisPrompt } from "@/lib/history/historyAiAnalysis";
 import { countAvailableAgentDriverUpdates } from "@/lib/connection/agentDriverUpdateBadge";
@@ -1219,6 +1220,14 @@ const activeConnection = computed(() => {
   const tab = activeTab.value;
   return tab ? connectionStore.getConfig(tab.connectionId) : undefined;
 });
+// What the painted frame stands for: the open tab's connection, or without a tab the one new queries go to.
+const frameConnection = computed(() => (activeTab.value ? activeConnection.value : connectionStore.getConfig(connectionStore.activeConnectionId ?? "")));
+const frameInProduction = computed(() => productionContextForDatabase(frameConnection.value, activeTab.value?.database).active);
+const framePaint = computed(() => (/^#[0-9a-f]{6}$/i.test(frameConnection.value?.color ?? "") ? frameConnection.value?.color : undefined));
+
+function openNewConnectionDraft(param: "url" | "type", value: string) {
+  return openConnectionDeepLink(`dbx://connection/new?${new URLSearchParams({ [param]: value })}`);
+}
 
 function supportsGenericNewQuery(connection: ConnectionConfig | undefined): boolean {
   if (!connection) return false;
@@ -4305,12 +4314,6 @@ function changeActiveSchema(tabId: string, schema: string | undefined) {
 function openGitHub() {
   openUrl("https://github.com/t8y2/dbx");
 }
-function openMcpGuide() {
-  openUrl("https://dbxio.com/cn/docs/mcp");
-}
-function openDbxWebsite() {
-  openUrl("https://dbxio.com");
-}
 
 function setSidebarOpen(open: boolean) {
   sidebarRevealRef.value?.dismiss();
@@ -6154,7 +6157,9 @@ onUnmounted(() => {
         :inert="isQuitPrepared"
         class="w-screen max-w-full flex flex-col bg-background text-foreground overflow-hidden"
         :class="[isDesktop ? 'h-screen' : 'h-dvh', { 'dbx-desktop-window-frame': drawDesktopWindowFrame, 'pointer-events-none': isQuitPrepared }]"
-        :style="[appUiFontFamilyStyle, appShellMinSizeStyle]"
+        :style="[appUiFontFamilyStyle, appShellMinSizeStyle, { '--connection-paint': framePaint }]"
+        :data-connection-paint="framePaint ? '' : undefined"
+        :data-production="frameInProduction ? '' : undefined"
       >
         <AppToolbar
           v-if="!isDetachedWindowContext"
@@ -6216,7 +6221,9 @@ onUnmounted(() => {
           @consolidate-workspace-windows="tabWindowTransfer.consolidateWorkspaceWindows"
           @rename-workspace-window="tabWindowTransfer.renameWorkspaceWindow"
           @logout="handleWebLogout"
-        />
+        >
+          <template #identity><ConnectionIdentity :connection="frameConnection" :database="activeTab?.database" :production="frameInProduction" /></template>
+        </AppToolbar>
 
         <div ref="workspaceLayoutRef" class="relative" :class="isDetachedWindowContext ? 'flex-1 flex min-h-0' : isClassicLayout ? 'app-layout-classic flex-1 flex min-h-0' : 'app-panel-gutter flex-1 flex min-h-0 gap-1 p-1'">
           <PluginShortcutBar v-if="!isDetachedWindowContext && !isZenMode && settingsStore.editorSettings.pluginShortcuts.enabled && settingsStore.editorSettings.pluginShortcuts.position.startsWith('left-')" :position="settingsStore.editorSettings.pluginShortcuts.position" />
@@ -6521,23 +6528,19 @@ onUnmounted(() => {
                     @open-connection-settings="openConnectionSettings"
                   >
                     <template #empty>
-                      <WelcomeScreen
+                      <HomeScreen
                         class="h-full min-h-0"
-                        :connection-stats="connectionStats"
+                        :connection-total="connectionStats.total"
+                        :connection-form-open="showConnectionDialog"
                         :recent-connections="recentConnections"
                         :saved-sql-history-items="savedSqlHistoryItems"
                         :welcome-page-mode="welcomePageMode"
-                        :app-version="appVersion"
-                        :can-new-query="canCreateNewQuery"
                         @open-connection-query="openConnectionQuery"
                         @open-saved-sql="openSavedSqlFromWelcome"
+                        @open-url="openNewConnectionDraft('url', $event)"
+                        @open-engine="openNewConnectionDraft('type', $event)"
                         @new-connection="showConnectionDialog = true"
-                        @new-query="newQuery"
-                        @show-history="openRightSidebarPanel('history')"
                         @import-config="dialogs.onImportClick"
-                        @open-github="openGitHub"
-                        @open-mcp-guide="openMcpGuide"
-                        @open-website="openDbxWebsite"
                         @open-settings="openSettings('appearance', 'welcome-page-settings')"
                       />
                     </template>

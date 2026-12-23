@@ -15,6 +15,7 @@ import { isUpdatePreviewMockEnabled } from "@/lib/updates/updatePreviewMock";
 import { canDownloadAndInstallUpdate, deriveAppUpdateStatus, isNewerRemoteVersion, resolveReleaseTagUrl } from "@/composables/useAppUpdater";
 import type { ComponentUpdateCategory } from "@/composables/useComponentUpdates";
 import { currentLocale } from "@/i18n";
+import { APP_UPDATES_ENABLED } from "@/lib/app/appUpdatesEnabled";
 import { displayAppVersion } from "@/lib/app/promotedBuild";
 import { changelogLangFromLocale, createLatestRequestGuard, fetchChangelogIndex, type ChangelogReleaseSummary } from "@/lib/app/changelog";
 import DriverInstallProgressCircle from "@/components/config/DriverInstallProgressCircle.vue";
@@ -147,7 +148,7 @@ const tabs = computed(() => {
   if (props.jdbcUpdate?.update_available) available.push({ id: "jdbc", label: t("settings.updateJdbc"), count: 1 });
   if (mcpAvailable.value) available.push({ id: "mcp", label: t("settings.updateMcp"), count: 1 });
   if (props.pluginUpdates.length) available.push({ id: "plugins", label: t("settings.updatePlugins"), count: props.pluginUpdates.length });
-  available.push({ id: "changelog", label: t("settings.changelogTitle"), count: 0 });
+  if (APP_UPDATES_ENABLED) available.push({ id: "changelog", label: t("settings.changelogTitle"), count: 0 });
   return available;
 });
 const totalUpdateCount = computed(() => tabs.value.reduce((total, tab) => total + tab.count, 0));
@@ -336,7 +337,7 @@ watch(
     if (!isOpen) return;
     // 每次打开弹窗都回到折叠状态，不残留上次展开的状态
     olderReleasesExpanded.value = false;
-    void loadOlderReleases();
+    if (APP_UPDATES_ENABLED) void loadOlderReleases();
   },
   { immediate: true },
 );

@@ -354,7 +354,7 @@ const rightWrapper = ref<HTMLElement>();
 const rightOverflowCount = ref(0);
 const rightToolbarLabelsKey = "dbx-right-toolbar-labels";
 const rightToolbarLabelsRestoreSlack = 24;
-const showRightToolbarLabels = ref(safeLocalStorageGet(rightToolbarLabelsKey) === "true");
+const showRightToolbarLabels = ref(safeLocalStorageGet(rightToolbarLabelsKey) !== "false");
 // Keep the saved preference separate from the mode that fits the current window.
 // A narrow window may temporarily hide labels without changing the preference.
 const effectiveRightToolbarLabels = ref<"true" | "partial" | "false">("false");
@@ -760,6 +760,8 @@ onMounted(() => {
   if (rightWrapper.value) {
     toolbarContentObserver = new MutationObserver(resetToolbarMeasurement);
     toolbarContentObserver.observe(rightWrapper.value, { childList: true, subtree: true });
+    const identity = toolbarEl.value?.querySelector("[data-connection-identity]");
+    if (identity) toolbarContentObserver.observe(identity, { childList: true, characterData: true, subtree: true });
   }
   document.fonts?.addEventListener("loadingdone", resetToolbarMeasurement);
   window.addEventListener("resize", handleWindowResize);
@@ -984,17 +986,18 @@ function setSqlLibraryMorphToBookmarkRef(el: unknown): void {
     @lostpointercapture="clearToolbarDrag"
     @dblclick="onToolbarDblClick"
   >
+    <slot name="identity" />
     <a
       v-if="!isDesktop && webLogoPosition === 'left'"
       href="https://dbxio.com"
       target="_blank"
       rel="noopener noreferrer"
       class="flex items-center gap-1.5 h-8 px-2 rounded-md hover:bg-muted/60 transition-colors shrink-0 select-none mr-0.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-      title="DBX"
+      title="Sinduk"
       data-testid="web-brand-logo"
     >
       <AppLogo class="h-5 w-5 rounded shrink-0 pointer-events-none" />
-      <span class="font-bold text-xs tracking-tight text-foreground/90 translate-y-px max-[760px]:sr-only">DBX</span>
+      <span class="font-bold text-xs tracking-tight text-foreground/90 translate-y-px max-[760px]:sr-only">Sinduk</span>
     </a>
     <Tooltip v-if="showSidebarExpand">
       <TooltipTrigger as-child>
@@ -1319,11 +1322,11 @@ function setSqlLibraryMorphToBookmarkRef(el: unknown): void {
       target="_blank"
       rel="noopener noreferrer"
       class="flex items-center gap-1.5 h-8 px-2 rounded-md hover:bg-muted/60 transition-colors shrink-0 select-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-      title="DBX"
+      title="Sinduk"
       data-testid="web-brand-logo"
     >
       <AppLogo class="h-5 w-5 rounded shrink-0 pointer-events-none" />
-      <span class="font-bold text-xs tracking-tight text-foreground/90 translate-y-px max-[760px]:sr-only">DBX</span>
+      <span class="font-bold text-xs tracking-tight text-foreground/90 translate-y-px max-[760px]:sr-only">Sinduk</span>
     </a>
 
     <template v-for="toolbarKey in orderedToolbarKeys.controls" :key="toolbarKey"

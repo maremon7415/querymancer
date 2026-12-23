@@ -553,6 +553,70 @@ export const IDE_EDITOR_THEMES = {
     attribute: "#aaa0fa",
     className: "#efb080",
   },
+  sindukLight: {
+    dark: false,
+    background: "#fafcfc",
+    foreground: "#15292f",
+    selection: "#c7e2e5",
+    selectionMatch: "#d9ebec",
+    cursor: "#1b6f7a",
+    gutterBackground: "#fafcfc",
+    gutterForeground: "#7b9298",
+    gutterActiveForeground: "#15292f",
+    activeLine: "#eef5f5",
+    matchingBracket: "#bfdde0",
+    gutterBorder: "#fafcfc",
+    keyword: "#1b6f7a",
+    string: "#8a5a00",
+    number: "#544f98",
+    comment: "#5f797f",
+    type: "#544f98",
+    variable: "#15292f",
+    function: "#16545e",
+    operator: "#4d666c",
+    punctuation: "#4d666c",
+    property: "#15292f",
+    table: "#15292f",
+    builtin: "#16545e",
+    meta: "#5f797f",
+    invalid: "#b02a55",
+    tag: "#1b6f7a",
+    attribute: "#8a5a00",
+    className: "#544f98",
+    keywordBold: true,
+  },
+  sindukDark: {
+    dark: true,
+    background: "#14252b",
+    foreground: "#e0ecec",
+    selection: "#23525c",
+    selectionMatch: "#1f434c",
+    cursor: "#63bcc5",
+    gutterBackground: "#14252b",
+    gutterForeground: "#66828a",
+    gutterActiveForeground: "#e0ecec",
+    activeLine: "#1a3037",
+    matchingBracket: "#2a5f6a",
+    gutterBorder: "#14252b",
+    keyword: "#7fcdd5",
+    string: "#e8bc5c",
+    number: "#b8b4ec",
+    comment: "#8aa5aa",
+    type: "#b8b4ec",
+    variable: "#e0ecec",
+    function: "#a9dfe4",
+    operator: "#a9c1c5",
+    punctuation: "#a9c1c5",
+    property: "#e0ecec",
+    table: "#e0ecec",
+    builtin: "#a9dfe4",
+    meta: "#8aa5aa",
+    invalid: "#ff8fae",
+    tag: "#7fcdd5",
+    attribute: "#e8bc5c",
+    className: "#b8b4ec",
+    keywordBold: true,
+  },
   claudeLight: {
     dark: false,
     background: "#fffdf8",
@@ -809,6 +873,8 @@ export function resolveEditorTheme(theme: EditorTheme, appAppearance: AppThemeAp
         return appAppearance === "dark" ? "jetbrains-dark" : "jetbrains-light";
       case "cursor":
         return appAppearance === "dark" ? "cursor-dark" : "cursor-light";
+      case "sinduk":
+        return appAppearance === "dark" ? "sinduk-dark" : "sinduk-light";
       case "claude":
         return appAppearance === "dark" ? "claude-dark" : "claude-light";
       case "custom":
@@ -853,6 +919,8 @@ const SQL_ACTIVE_LINE_COLORS: Record<Exclude<EditorTheme, "app" | "custom">, str
   "jetbrains-dark": "#32353d",
   "cursor-light": "#e5e5e5",
   "cursor-dark": "#2e2e2e",
+  "sinduk-light": "#eaf3f3",
+  "sinduk-dark": "#1e363e",
   "claude-light": "#f0e2d4",
   "claude-dark": "#36302b",
 };
@@ -907,6 +975,10 @@ export async function loadEditorTheme(theme: EditorTheme, appAppearance: AppThem
       return loadIdeEditorTheme(IDE_EDITOR_THEMES.cursorLight);
     case "cursor-dark":
       return loadIdeEditorTheme(IDE_EDITOR_THEMES.cursorDark);
+    case "sinduk-light":
+      return loadIdeEditorTheme(IDE_EDITOR_THEMES.sindukLight);
+    case "sinduk-dark":
+      return loadIdeEditorTheme(IDE_EDITOR_THEMES.sindukDark);
     case "claude-light":
       return loadIdeEditorTheme(IDE_EDITOR_THEMES.claudeLight);
     case "claude-dark":

@@ -15,11 +15,9 @@ use serde::{Deserialize, Serialize};
 use tauri::{AppHandle, Emitter, Manager};
 use tauri_plugin_updater::{Update, UpdaterBuilder, UpdaterExt};
 
-const OFFICIAL_UPDATE_ENDPOINTS: [&str; 2] = [
-    "https://dl.dbxio.com/releases/stable/latest.json",
-    "https://github.com/t8y2/dbx/releases/latest/download/latest.json",
-];
-const BETA_UPDATE_ENDPOINTS: [&str; 1] = ["https://dl.dbxio.com/releases/beta/latest.json"];
+// Empty on purpose: with no endpoint the updater refuses to download, so upstream's DBX can never replace Sinduk.
+const OFFICIAL_UPDATE_ENDPOINTS: [&str; 0] = [];
+const BETA_UPDATE_ENDPOINTS: [&str; 0] = [];
 #[cfg(test)]
 const R2_LATEST_RELEASE_DOWNLOAD_PREFIX: &str = "https://dl.dbxio.com/releases/latest/";
 const R2_STABLE_RELEASE_DOWNLOAD_PREFIX: &str = "https://dl.dbxio.com/releases/stable/latest/";
@@ -624,16 +622,11 @@ fn release_tag_for_version(version: &Version, candidate: Option<String>) -> Resu
 
 #[tauri::command]
 pub async fn check_for_updates(
-    locale: Option<String>,
-    source: Option<dbx_core::DownloadSource>,
+    _locale: Option<String>,
+    _source: Option<dbx_core::DownloadSource>,
     channel: Option<UpdateChannel>,
 ) -> Result<UpdateInfo, String> {
-    let locale = locale.unwrap_or_else(|| "zh-CN".to_string());
-    let channel = channel.unwrap_or_default();
-    let release =
-        dbx_core::update::fetch_latest_release_for_channel(&locale, source.unwrap_or_default(), channel).await?;
-    let current_version = env!("CARGO_PKG_VERSION");
-    let mut info = dbx_core::update::build_update_info(release, current_version);
+    let mut info = dbx_core::update::no_update_info(env!("CARGO_PKG_VERSION"), channel.unwrap_or_default());
     info.portable_mode = crate::data_dir::is_portable_mode();
     info.manual_update_only = requires_manual_update(IS_WINDOWS_7_TARGET);
     Ok(info)

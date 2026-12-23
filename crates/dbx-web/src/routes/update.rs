@@ -16,23 +16,11 @@ pub async fn get_version(State(state): State<Arc<WebState>>) -> Json<serde_json:
 #[derive(serde::Deserialize)]
 pub struct UpdateCheckParams {
     #[serde(default)]
-    pub locale: Option<String>,
-    #[serde(default)]
-    pub source: Option<dbx_core::DownloadSource>,
-    #[serde(default)]
     pub channel: Option<dbx_core::update::UpdateChannel>,
 }
 
 pub async fn check_for_updates(Query(params): Query<UpdateCheckParams>) -> Result<Json<serde_json::Value>, AppError> {
-    let locale = params.locale.unwrap_or_else(|| "zh-CN".to_string());
-    let release = update::fetch_latest_release_for_channel(
-        &locale,
-        params.source.unwrap_or_default(),
-        params.channel.unwrap_or_default(),
-    )
-    .await
-    .map_err(AppError::from)?;
-    let info = update::build_update_info(release, env!("CARGO_PKG_VERSION"));
+    let info = update::no_update_info(env!("CARGO_PKG_VERSION"), params.channel.unwrap_or_default());
     Ok(Json(serde_json::to_value(info).map_err(|e| AppError::from(e.to_string()))?))
 }
 

@@ -1,5 +1,6 @@
 import { createI18n } from "vue-i18n";
 import en from "./locales/en";
+import sinduk from "./sinduk";
 import { localePreference } from "./localePreference";
 import { safeLocalStorageGet } from "@/lib/backend/safeStorage";
 import { persistAppLocale } from "@/lib/app/appAppearance";
@@ -10,6 +11,15 @@ type I18nGlobal = {
   locale: { value: Locale };
   setLocaleMessage: (locale: Locale, messages: LocaleMessages) => void;
 };
+
+// Sinduk is a fork: rename the app in every language here, so the locale files keep merging cleanly.
+// Names of upstream products (DBX MCP Server, DBX JDBC plugin, DBX GitHub Releases) stay as they are.
+export function brandMessages<T>(messages: T): T {
+  if (typeof messages === "string") return messages.replace(/\bDBX\b(?!\.exe|\/| (MCP|JDBC|GitHub|Config\b))/g, "Sinduk") as T;
+  if (Array.isArray(messages)) return messages.map(brandMessages) as T;
+  if (messages && typeof messages === "object") return Object.fromEntries(Object.entries(messages).map(([key, value]) => [key, brandMessages(value)])) as T;
+  return messages;
+}
 
 function syncDocumentLanguage(locale: Locale) {
   if (typeof document !== "undefined" && document.documentElement) {
@@ -99,7 +109,7 @@ const i18n = createI18n({
   locale: initialLocale,
   fallbackLocale: defaultLocale,
   messages: {
-    en,
+    en: { ...brandMessages(en), ...sinduk },
   },
 });
 const i18nGlobal = i18n.global as unknown as I18nGlobal;
@@ -110,7 +120,7 @@ export async function loadLocaleMessages(locale: Locale) {
   const loader = localeLoaders[locale as Exclude<Locale, "en">];
   if (!loader) return;
   const messages = await loader();
-  i18nGlobal.setLocaleMessage(locale, messages.default);
+  i18nGlobal.setLocaleMessage(locale, brandMessages(messages.default));
   loadedLocales.add(locale);
 }
 

@@ -874,7 +874,7 @@ defineExpose({ focusSearch, refresh });
 </script>
 
 <template>
-  <section class="flex h-full min-h-0 min-w-0 flex-col bg-background">
+  <section data-object-browser-root class="flex h-full min-h-0 min-w-0 flex-col bg-background">
     <div ref="toolbarRef" data-toolbar-row class="flex h-10 shrink-0 items-center gap-2 overflow-hidden border-b px-3">
       <span v-if="showConnectionChip" class="inline-flex max-w-[14rem] min-w-12 items-center truncate rounded border border-border bg-muted/50 px-2 py-0.5 text-xs font-medium" :title="connection.name">
         {{ connection.name }}

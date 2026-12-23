@@ -1,6 +1,6 @@
 {
-  "name": "DBX",
-  "short_name": "DBX",
+  "name": "Sinduk",
+  "short_name": "Sinduk",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

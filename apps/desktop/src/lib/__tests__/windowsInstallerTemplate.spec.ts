@@ -35,7 +35,7 @@ describe("Windows offline installer template", () => {
     // The fixed-runtime build says which systems it targets in the installer
     // title; productName must stay path-safe ("/" is rejected by Tauri).
     expect(template).toContain('!define DBX_WINDOW_TITLE "${PRODUCTNAME} - Windows 7 / Server 2008 R2+"');
-    expect(clientConfig.productName).toBe("DBX");
+    expect(clientConfig.productName).toBe("Sinduk");
     expect(fixedRuntimeConfig.productName).toBeUndefined();
     expect(template).toContain("DBX_${VERSION}_x64-win7-server2008r2-offline-setup.exe?from=${VERSION}");
     expect(template).not.toContain("win7-server2012r2-offline-setup.exe");

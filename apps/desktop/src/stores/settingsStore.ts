@@ -877,6 +877,8 @@ export type EditorTheme =
   | "jetbrains-dark"
   | "cursor-light"
   | "cursor-dark"
+  | "sinduk-light"
+  | "sinduk-dark"
   | "claude-light"
   | "claude-dark"
   | "custom";
@@ -1520,13 +1522,13 @@ export const DEFAULT_TOOLBAR_ITEMS: ToolbarItems = {
   sqlFile: true,
   schemaDiff: true,
   dataCompare: true,
-  checkUpdates: true,
+  checkUpdates: false,
   sqlLibrary: true,
   sqlFileTree: true,
   history: true,
   ai: true,
   theme: true,
-  github: true,
+  github: false,
   alwaysOnTop: false,
   exclusiveRightSidebarPanels: true,
 };
@@ -1572,6 +1574,8 @@ export const EDITOR_THEMES: {
   { value: "jetbrains-dark", label: "JetBrains Dark", dark: true },
   { value: "cursor-light", label: "Cursor Light", dark: false },
   { value: "cursor-dark", label: "Cursor Dark", dark: true },
+  { value: "sinduk-light", label: "Sinduk Light", dark: false },
+  { value: "sinduk-dark", label: "Sinduk Dark", dark: true },
   { value: "claude-light", label: "Claude Code Light", dark: false },
   { value: "claude-dark", label: "Claude Code Dark", dark: true },
   { value: "custom", label: "Custom", dark: true },
@@ -1693,8 +1697,8 @@ export const DEFAULT_EDITOR_SETTINGS: EditorSettings = {
   tabMaxWidth: 0,
   tabDoubleClickAction: "default",
   tabGroupRows: "single",
-  appLayout: "classic",
-  webLogoPosition: "left",
+  appLayout: "separated",
+  webLogoPosition: "hidden",
   pageSize: 100,
   tableOpenPageSize: 100,
   tableOpenSortMode: "none",
@@ -1994,7 +1998,7 @@ function normalizeTabLayout(value: unknown): TabLayoutMode {
 }
 
 export function normalizeWebLogoPosition(value: unknown): WebLogoPosition {
-  return value === "right" || value === "hidden" ? value : "left";
+  return value === "right" || value === "left" ? value : "hidden";
 }
 
 function normalizeTabPlacement(value: unknown): TabPlacement {

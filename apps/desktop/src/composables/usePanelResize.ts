@@ -15,7 +15,7 @@ function restoredPanelWidth(storageKey: string, fallback: number): number {
 }
 
 function restoredHistoryPanelWidth(): number {
-  const fallback = Math.round(window.innerWidth * 0.6);
+  const fallback = Math.round(window.innerWidth * 0.36);
   return Math.max(PANEL_MIN_WIDTH, fallback);
 }
 

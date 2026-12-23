@@ -10088,6 +10088,7 @@ export default withEnglishFallback({
     selectTheme: "Selecionar tema...",
     colorTheme: "Tema de cores",
     selectColorTheme: "Selecionar tema de cores...",
+    themePaletteSinduk: "Sinduk",
     themePalettePearl: "Branco",
     themePaletteMist: "Cinza névoa",
     themePaletteGraphite: "Cinza titânio",

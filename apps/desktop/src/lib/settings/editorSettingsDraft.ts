@@ -285,7 +285,7 @@ function normalizedDraftValue(key: EditorSettingsDraftKey, value: unknown): unkn
   if (key === "tabDoubleClickAction") return normalizeTabDoubleClickAction(value);
   if (key === "duplicateTabTitleMode") return normalizeDuplicateTabTitleMode(value);
   if (key === "connectionTabTitleFormat") return normalizeConnectionTabTitleFormat(value);
-  if (key === "webLogoPosition") return value === "right" || value === "hidden" ? value : "left";
+  if (key === "webLogoPosition") return value === "right" || value === "left" ? value : "hidden";
   if (key === "aiSqlApplyTargetMode") return normalizeAiSqlApplyTargetMode(value);
   if (key === "colorizeConnectionTabsScope") return value === "active" ? "active" : "all";
   if (key === "ddlDisplayMode") return normalizeDdlDisplayMode(value);

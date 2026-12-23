@@ -14,6 +14,9 @@ const normalizedType = computed(() => normalizeDatabaseIconType(props.dbType));
 const assetName = computed(() => databaseIconAssetName(normalizedType.value));
 const useLightIconInDarkMode = computed(() => normalizedType.value === "easysearch" && isDark.value);
 const brightenInceptorInDarkMode = computed(() => isDark.value && (normalizedType.value === "transwarp" || normalizedType.value === "transwarp_inceptor"));
+// These logos are drawn in near-black ink and vanish on a dark page (measured below 3:1 contrast).
+const DARK_INK_LOGOS = new Set(["mysql", "postgres", "valkey", "kingbase", "h2", "impala", "hbase", "cockroachdb", "iotdb", "mqtt"]);
+const liftInDarkMode = computed(() => isDark.value && DARK_INK_LOGOS.has(assetName.value ?? ""));
 const assetSrc = computed(() => {
   if (!assetName.value) return "";
   if (normalizedType.value === "uxdb" && isDark.value) return webPath("/icons/database/uxdb-dark.svg");
@@ -27,7 +30,7 @@ const assetSrc = computed(() => {
     :src="assetSrc"
     alt=""
     class="database-logo object-contain"
-    :class="{ 'database-logo-light': useLightIconInDarkMode, 'database-logo-inceptor-dark': brightenInceptorInDarkMode, 'database-logo-impala': normalizedType === 'impala', 'database-logo-solr': normalizedType === 'solr' }"
+    :class="{ 'database-logo-light': useLightIconInDarkMode, 'database-logo-lift': liftInDarkMode, 'database-logo-inceptor-dark': brightenInceptorInDarkMode, 'database-logo-impala': normalizedType === 'impala', 'database-logo-solr': normalizedType === 'solr' }"
     aria-hidden="true"
   />
   <Database v-else class="text-blue-400" />
@@ -41,6 +44,11 @@ const assetSrc = computed(() => {
 
 .database-logo-light {
   filter: brightness(0) invert(82%);
+}
+
+/* Flips dark ink to light and keeps the brand's hue. */
+.database-logo-lift {
+  filter: invert(1) hue-rotate(180deg);
 }
 
 .database-logo-inceptor-dark {

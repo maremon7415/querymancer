@@ -42,8 +42,8 @@ describe("appFonts", () => {
   });
 
   it("maps legacy preset values to updated stacks with CJK fallbacks", () => {
-    expect(LEGACY_PRESET_FONT_MAP["'Fira Code', 'Cascadia Code', 'Cascadia Mono', 'JetBrains Mono', monospace"]).toBe(DEFAULT_MONO_FONT_FAMILY);
-    expect(LEGACY_PRESET_FONT_MAP[`'Fira Code', 'Cascadia Code', 'Cascadia Mono', 'JetBrains Mono', "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", monospace`]).toBe(DEFAULT_MONO_FONT_FAMILY);
+    expect(readableFontFamily(LEGACY_PRESET_FONT_MAP["'Fira Code', 'Cascadia Code', 'Cascadia Mono', 'JetBrains Mono', monospace"])).toBe("Fira Code");
+    expect(readableFontFamily(LEGACY_PRESET_FONT_MAP[`'Fira Code', 'Cascadia Code', 'Cascadia Mono', 'JetBrains Mono', "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", monospace`])).toBe("Fira Code");
     expect(LEGACY_PRESET_FONT_MAP["'JetBrains Mono', 'Fira Code', monospace"]).toContain(DEFAULT_MONO_FALLBACK_FONTS);
     expect(LEGACY_PRESET_FONT_MAP["'Consolas', 'Courier New', monospace"]).toContain(DEFAULT_MONO_FALLBACK_FONTS);
     expect(LEGACY_PRESET_FONT_MAP[`"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", monospace`]).toBe(DEFAULT_MONO_FALLBACK_FONTS);
@@ -57,7 +57,7 @@ describe("appFonts", () => {
   });
 
   it("extracts readable font family name from font stacks", () => {
-    expect(readableFontFamily(DEFAULT_MONO_FONT_FAMILY)).toBe("Fira Code");
+    expect(readableFontFamily(DEFAULT_MONO_FONT_FAMILY)).toBe("Commit Mono");
     expect(readableFontFamily(`'JetBrains Mono', ${DEFAULT_MONO_FALLBACK_FONTS}`)).toBe("JetBrains Mono");
     expect(readableFontFamily("Consolas")).toBe("Consolas");
   });
@@ -72,7 +72,7 @@ describe("appFonts", () => {
   });
 
   it("recognizes preset font labels for both current and legacy preset values", () => {
-    expect(displayFontFamily(DEFAULT_MONO_FONT_FAMILY)).toBe("Fira Code");
+    expect(displayFontFamily(DEFAULT_MONO_FONT_FAMILY)).toBe("Commit Mono");
     expect(displayFontFamily(DEFAULT_MONO_FALLBACK_FONTS)).toBe("System Monospace");
 
     // Legacy preset values

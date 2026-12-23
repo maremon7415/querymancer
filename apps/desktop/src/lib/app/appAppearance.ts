@@ -37,6 +37,7 @@ function validThemeMode(value: unknown): value is AppThemeMode {
 
 function validThemePalette(value: unknown): value is AppThemePalette {
   return (
+    value === "sinduk" ||
     value === "pearl" ||
     value === "mist" ||
     value === "graphite" ||

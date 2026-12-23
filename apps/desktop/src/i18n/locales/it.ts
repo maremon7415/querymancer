@@ -9716,6 +9716,7 @@ export default withEnglishFallback({
     selectTheme: "Seleziona tema...",
     colorTheme: "Tema colore",
     selectColorTheme: "Seleziona tema colore...",
+    themePaletteSinduk: "Sinduk",
     themePalettePearl: "Bianco",
     themePaletteMist: "Grigio nebbia",
     themePaletteGraphite: "Grigio titanio",

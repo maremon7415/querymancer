@@ -8815,6 +8815,7 @@ export default withEnglishFallback({
     selectTheme: "選擇主題……",
     colorTheme: "配色主題",
     selectColorTheme: "選擇配色主題……",
+    themePaletteSinduk: "Sinduk",
     themePalettePearl: "潔白",
     themePaletteMist: "霧灰",
     themePaletteGraphite: "鈦灰",

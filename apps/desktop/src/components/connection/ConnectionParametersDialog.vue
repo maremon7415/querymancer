@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
+import { brandMessages } from "@/i18n";
 import { Plus, Search, Trash2, RotateCcw, Copy } from "@lucide/vue";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -49,7 +50,7 @@ const rows = computed<Row[]>(() => {
   const defaults = catalog.value.filter((definition) => !entries.value.some((entry) => parameterDefinitionForKey([definition], entry.key))).map((definition) => ({ id: `default:${definition.name}`, key: definition.name, value: "", definition }));
   return [...configured, ...defaults];
 });
-const description = (definition?: ConnectionParameterDefinition): string => (!definition ? tr("customDescription") : definition.descriptionKey ? t(definition.descriptionKey) : locale.value.startsWith("zh") ? definition.descriptionZh || definition.description : definition.description);
+const description = (definition?: ConnectionParameterDefinition): string => (!definition ? tr("customDescription") : definition.descriptionKey ? t(definition.descriptionKey) : brandMessages(locale.value.startsWith("zh") ? definition.descriptionZh || definition.description : definition.description));
 const filteredRows = computed(() => {
   const query = search.value.trim().toLowerCase();
   return rows.value.filter((row) => (filter.value !== "configured" || !!row.entry) && (filter.value !== "custom" || (!!row.entry && !row.definition)) && (!query || `${row.key} ${description(row.definition)}`.toLowerCase().includes(query)));

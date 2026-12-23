@@ -801,9 +801,9 @@ function redisTtlBadgeText(ttl: number, displayTtl: number): string | null {
   if (ttl > 0 && displayTtl <= 0) return t("redis.expired");
   return formatTtl(displayTtl, t);
 }
-// 列表行的 TTL 徽标配色：永不过期用琥珀色，已过期或 1 小时内即将过期用红色警示，其余用中性色
+// 列表行的 TTL 徽标配色：永不过期只用弱化文字，已过期或 1 小时内即将过期用红色警示，其余用中性色
 function redisTtlBadgeClass(ttl: number, displayTtl: number): string {
-  if (ttl === -1) return "border-amber-300 bg-amber-50 text-amber-700 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-300";
+  if (ttl === -1) return "border-transparent text-muted-foreground";
   if (displayTtl <= 3600) return "border-red-300 bg-red-50 text-red-600 dark:border-red-500/40 dark:bg-red-500/10 dark:text-red-300";
   return "border-border bg-muted/60 text-muted-foreground";
 }
@@ -4188,7 +4188,7 @@ defineExpose({ focusSearch, insertCommand, executeCommand: executeAiCommand });
     <RedisKeyGroupingDialog v-model:open="groupingDialogOpen" :config="customGrouping" :saving="groupingSaving" :error="groupingError" @save="saveGrouping" />
     <Splitpanes class="redis-workspace-splitpanes h-full">
       <!-- Key tree (left) -->
-      <Pane :size="36" :min-size="24">
+      <Pane :size="42" :min-size="24">
         <div ref="keyPaneRef" class="redis-key-pane relative h-full flex flex-col overflow-hidden outline-none" tabindex="0" @keydown="onKeyPaneKeydown">
           <!-- Toolbar -->
           <div class="border-b px-2 py-2 shrink-0">
@@ -4621,7 +4621,7 @@ defineExpose({ focusSearch, insertCommand, executeCommand: executeAiCommand });
       </Pane>
 
       <!-- Workspace (right) -->
-      <Pane :size="64" :min-size="36">
+      <Pane :size="58" :min-size="36">
         <div class="h-full min-w-0 bg-background flex flex-col overflow-hidden">
           <Tabs v-model="activeSidePanel" :unmount-on-hide="false" class="h-full min-h-0 gap-0">
             <div class="h-9 shrink-0 border-b bg-background px-3 flex items-center justify-between">

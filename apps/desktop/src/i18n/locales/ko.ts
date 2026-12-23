@@ -9854,6 +9854,7 @@ export default withEnglishFallback({
     selectTheme: "테마 선택...",
     colorTheme: "색상 테마",
     selectColorTheme: "색상 테마 선택...",
+    themePaletteSinduk: "Sinduk",
     themePalettePearl: "화이트",
     themePaletteMist: "미스트 그레이",
     themePaletteGraphite: "티타늄 그레이",

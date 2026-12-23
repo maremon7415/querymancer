@@ -1103,21 +1103,21 @@ fn locale_family(locale: &str) -> LocaleFamily {
 
 fn tray_menu_labels_for_locale(locale: &str) -> (&'static str, &'static str) {
     match locale_family(locale) {
-        LocaleFamily::SimplifiedChinese => ("显示 DBX", "退出 DBX"),
-        LocaleFamily::TraditionalChinese => ("顯示 DBX", "退出 DBX"),
-        LocaleFamily::Thai => ("แสดง DBX", "ออกจาก DBX"),
-        LocaleFamily::Japanese => ("DBXを表示", "DBXを終了"),
-        LocaleFamily::Korean => ("DBX 표시", "DBX 종료"),
-        LocaleFamily::Azerbaijani => ("DBX-i göstər", "DBX-dən çıx"),
-        LocaleFamily::Spanish => ("Mostrar DBX", "Salir de DBX"),
-        LocaleFamily::Indonesian => ("Tampilkan DBX", "Keluar dari DBX"),
-        LocaleFamily::Italian => ("Mostra DBX", "Esci da DBX"),
-        LocaleFamily::French => ("Afficher DBX", "Quitter DBX"),
-        LocaleFamily::Turkish => ("DBX'i Göster", "DBX'ten Çık"),
-        LocaleFamily::Portuguese => ("Mostrar DBX", "Sair do DBX"),
-        LocaleFamily::Russian => ("Показать DBX", "Выйти из DBX"),
-        LocaleFamily::Polish => ("Pokaż DBX", "Zakończ DBX"),
-        LocaleFamily::English => ("Show DBX", "Quit DBX"),
+        LocaleFamily::SimplifiedChinese => ("显示 Sinduk", "退出 Sinduk"),
+        LocaleFamily::TraditionalChinese => ("顯示 Sinduk", "退出 Sinduk"),
+        LocaleFamily::Thai => ("แสดง Sinduk", "ออกจาก Sinduk"),
+        LocaleFamily::Japanese => ("Sindukを表示", "Sindukを終了"),
+        LocaleFamily::Korean => ("Sinduk 표시", "Sinduk 종료"),
+        LocaleFamily::Azerbaijani => ("Sinduk-i göstər", "Sinduk-dən çıx"),
+        LocaleFamily::Spanish => ("Mostrar Sinduk", "Salir de Sinduk"),
+        LocaleFamily::Indonesian => ("Tampilkan Sinduk", "Keluar dari Sinduk"),
+        LocaleFamily::Italian => ("Mostra Sinduk", "Esci da Sinduk"),
+        LocaleFamily::French => ("Afficher Sinduk", "Quitter Sinduk"),
+        LocaleFamily::Turkish => ("Sinduk'i Göster", "Sinduk'ten Çık"),
+        LocaleFamily::Portuguese => ("Mostrar Sinduk", "Sair do Sinduk"),
+        LocaleFamily::Russian => ("Показать Sinduk", "Выйти из Sinduk"),
+        LocaleFamily::Polish => ("Pokaż Sinduk", "Zakończ Sinduk"),
+        LocaleFamily::English => ("Show Sinduk", "Quit Sinduk"),
     }
 }
 
@@ -1216,7 +1216,7 @@ fn setup_desktop_tray<R: tauri::Runtime, M: Manager<R>>(
 ) -> tauri::Result<()> {
     let menu = build_tray_menu(manager)?;
     let mut tray =
-        TrayIconBuilder::<R>::with_id(DESKTOP_TRAY_ID).tooltip("DBX").menu(&menu).show_menu_on_left_click(false);
+        TrayIconBuilder::<R>::with_id(DESKTOP_TRAY_ID).tooltip("Sinduk").menu(&menu).show_menu_on_left_click(false);
     #[cfg(target_os = "macos")]
     {
         tray = tray.icon(MACOS_TRAY_ICON).icon_as_template(true);
@@ -1701,43 +1701,43 @@ mod tests {
 
     #[test]
     fn tray_menu_labels_follow_locale() {
-        assert_eq!(tray_menu_labels_for_locale("zh-CN"), ("显示 DBX", "退出 DBX"));
-        assert_eq!(tray_menu_labels_for_locale("zh_CN"), ("显示 DBX", "退出 DBX"));
-        assert_eq!(tray_menu_labels_for_locale("zh-Hans-CN"), ("显示 DBX", "退出 DBX"));
-        assert_eq!(tray_menu_labels_for_locale("zh"), ("显示 DBX", "退出 DBX"));
-        assert_eq!(tray_menu_labels_for_locale("zh-TW"), ("顯示 DBX", "退出 DBX"));
-        assert_eq!(tray_menu_labels_for_locale("zh-Hant-HK"), ("顯示 DBX", "退出 DBX"));
-        assert_eq!(tray_menu_labels_for_locale("zh-MO"), ("顯示 DBX", "退出 DBX"));
-        assert_eq!(tray_menu_labels_for_locale("ja-JP"), ("DBXを表示", "DBXを終了"));
-        assert_eq!(tray_menu_labels_for_locale("th-TH"), ("แสดง DBX", "ออกจาก DBX"));
-        assert_eq!(tray_menu_labels_for_locale("th_TH"), ("แสดง DBX", "ออกจาก DBX"));
-        assert_eq!(tray_menu_labels_for_locale("ko-KR"), ("DBX 표시", "DBX 종료"));
-        assert_eq!(tray_menu_labels_for_locale("az-AZ"), ("DBX-i göstər", "DBX-dən çıx"));
-        assert_eq!(tray_menu_labels_for_locale("es-ES"), ("Mostrar DBX", "Salir de DBX"));
-        assert_eq!(tray_menu_labels_for_locale("id-ID"), ("Tampilkan DBX", "Keluar dari DBX"));
-        assert_eq!(tray_menu_labels_for_locale("it-IT"), ("Mostra DBX", "Esci da DBX"));
-        assert_eq!(tray_menu_labels_for_locale("fr-FR"), ("Afficher DBX", "Quitter DBX"));
-        assert_eq!(tray_menu_labels_for_locale("pt-BR"), ("Mostrar DBX", "Sair do DBX"));
-        assert_eq!(tray_menu_labels_for_locale("tr-TR"), ("DBX'i Göster", "DBX'ten Çık"));
-        assert_eq!(tray_menu_labels_for_locale("ru-RU"), ("Показать DBX", "Выйти из DBX"));
-        assert_eq!(tray_menu_labels_for_locale("pl-PL"), ("Pokaż DBX", "Zakończ DBX"));
-        assert_eq!(tray_menu_labels_for_locale("pl_PL"), ("Pokaż DBX", "Zakończ DBX"));
-        assert_eq!(tray_menu_labels_for_locale("en-US"), ("Show DBX", "Quit DBX"));
+        assert_eq!(tray_menu_labels_for_locale("zh-CN"), ("显示 Sinduk", "退出 Sinduk"));
+        assert_eq!(tray_menu_labels_for_locale("zh_CN"), ("显示 Sinduk", "退出 Sinduk"));
+        assert_eq!(tray_menu_labels_for_locale("zh-Hans-CN"), ("显示 Sinduk", "退出 Sinduk"));
+        assert_eq!(tray_menu_labels_for_locale("zh"), ("显示 Sinduk", "退出 Sinduk"));
+        assert_eq!(tray_menu_labels_for_locale("zh-TW"), ("顯示 Sinduk", "退出 Sinduk"));
+        assert_eq!(tray_menu_labels_for_locale("zh-Hant-HK"), ("顯示 Sinduk", "退出 Sinduk"));
+        assert_eq!(tray_menu_labels_for_locale("zh-MO"), ("顯示 Sinduk", "退出 Sinduk"));
+        assert_eq!(tray_menu_labels_for_locale("ja-JP"), ("Sindukを表示", "Sindukを終了"));
+        assert_eq!(tray_menu_labels_for_locale("th-TH"), ("แสดง Sinduk", "ออกจาก Sinduk"));
+        assert_eq!(tray_menu_labels_for_locale("th_TH"), ("แสดง Sinduk", "ออกจาก Sinduk"));
+        assert_eq!(tray_menu_labels_for_locale("ko-KR"), ("Sinduk 표시", "Sinduk 종료"));
+        assert_eq!(tray_menu_labels_for_locale("az-AZ"), ("Sinduk-i göstər", "Sinduk-dən çıx"));
+        assert_eq!(tray_menu_labels_for_locale("es-ES"), ("Mostrar Sinduk", "Salir de Sinduk"));
+        assert_eq!(tray_menu_labels_for_locale("id-ID"), ("Tampilkan Sinduk", "Keluar dari Sinduk"));
+        assert_eq!(tray_menu_labels_for_locale("it-IT"), ("Mostra Sinduk", "Esci da Sinduk"));
+        assert_eq!(tray_menu_labels_for_locale("fr-FR"), ("Afficher Sinduk", "Quitter Sinduk"));
+        assert_eq!(tray_menu_labels_for_locale("pt-BR"), ("Mostrar Sinduk", "Sair do Sinduk"));
+        assert_eq!(tray_menu_labels_for_locale("tr-TR"), ("Sinduk'i Göster", "Sinduk'ten Çık"));
+        assert_eq!(tray_menu_labels_for_locale("ru-RU"), ("Показать Sinduk", "Выйти из Sinduk"));
+        assert_eq!(tray_menu_labels_for_locale("pl-PL"), ("Pokaż Sinduk", "Zakończ Sinduk"));
+        assert_eq!(tray_menu_labels_for_locale("pl_PL"), ("Pokaż Sinduk", "Zakończ Sinduk"));
+        assert_eq!(tray_menu_labels_for_locale("en-US"), ("Show Sinduk", "Quit Sinduk"));
         // Unknown and empty locales fall back to English; "ita" must not match "it".
-        assert_eq!(tray_menu_labels_for_locale("ita"), ("Show DBX", "Quit DBX"));
-        assert_eq!(tray_menu_labels_for_locale(""), ("Show DBX", "Quit DBX"));
+        assert_eq!(tray_menu_labels_for_locale("ita"), ("Show Sinduk", "Quit Sinduk"));
+        assert_eq!(tray_menu_labels_for_locale(""), ("Show Sinduk", "Quit Sinduk"));
     }
 
     #[test]
     fn app_menu_labels_follow_locale() {
-        assert_eq!(app_menu_quit_label("zh-CN", "DBX"), "退出 DBX");
-        assert_eq!(app_menu_quit_label("zh-TW", "DBX"), "退出 DBX");
-        assert_eq!(app_menu_quit_label("ja-JP", "DBX"), "DBXを終了");
-        assert_eq!(app_menu_quit_label("th-TH", "DBX"), "ออกจาก DBX");
-        assert_eq!(app_menu_quit_label("th_TH", "DBX"), "ออกจาก DBX");
-        assert_eq!(app_menu_quit_label("ko-KR", "DBX"), "DBX 종료");
-        assert_eq!(app_menu_quit_label("tr-TR", "DBX"), "DBX Uygulamasından Çık");
-        assert_eq!(app_menu_quit_label("ru-RU", "DBX"), "Выйти из DBX");
+        assert_eq!(app_menu_quit_label("zh-CN", "Sinduk"), "退出 Sinduk");
+        assert_eq!(app_menu_quit_label("zh-TW", "Sinduk"), "退出 Sinduk");
+        assert_eq!(app_menu_quit_label("ja-JP", "Sinduk"), "Sindukを終了");
+        assert_eq!(app_menu_quit_label("th-TH", "Sinduk"), "ออกจาก Sinduk");
+        assert_eq!(app_menu_quit_label("th_TH", "Sinduk"), "ออกจาก Sinduk");
+        assert_eq!(app_menu_quit_label("ko-KR", "Sinduk"), "Sinduk 종료");
+        assert_eq!(app_menu_quit_label("tr-TR", "Sinduk"), "Sinduk Uygulamasından Çık");
+        assert_eq!(app_menu_quit_label("ru-RU", "Sinduk"), "Выйти из Sinduk");
         assert_eq!(app_menu_quit_label("fr-FR", "DBX"), "Quitter DBX");
         assert_eq!(app_menu_quit_label("az-AZ", "DBX"), "DBX-dən çıx");
         assert_eq!(app_menu_quit_label("id-ID", "DBX"), "Keluar dari DBX");

@@ -215,7 +215,7 @@ async function requestQueryAttention(message: string) {
   }
 
   const title = document.title;
-  const reminder = `${message} · DBX`;
+  const reminder = `${message} · Sinduk`;
   if (title === reminder) return;
   document.title = reminder;
   window.addEventListener(
