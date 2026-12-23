@@ -6,6 +6,6 @@ fn main() {
         return;
     }
     #[cfg(target_os = "linux")]
-    gtk::glib::set_prgname(Some("Sinduk"));
+    gtk::glib::set_prgname(Some("Querymancer"));
     dbx_lib::run();
 }

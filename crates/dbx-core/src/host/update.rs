@@ -68,7 +68,7 @@ pub struct UpdateInfo {
     pub promoted_from: Option<String>,
 }
 
-/// Sinduk has no release feed of its own yet, and upstream's packages would replace it with DBX,
+/// Querymancer has no release feed of its own yet, and upstream's packages would replace it with DBX,
 /// so an update check never contacts upstream and never finds an update.
 pub fn no_update_info(current_version: &str, channel: UpdateChannel) -> UpdateInfo {
     UpdateInfo {

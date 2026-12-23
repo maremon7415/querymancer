@@ -877,8 +877,8 @@ export type EditorTheme =
   | "jetbrains-dark"
   | "cursor-light"
   | "cursor-dark"
-  | "sinduk-light"
-  | "sinduk-dark"
+  | "querymancer-light"
+  | "querymancer-dark"
   | "claude-light"
   | "claude-dark"
   | "custom";
@@ -1574,8 +1574,8 @@ export const EDITOR_THEMES: {
   { value: "jetbrains-dark", label: "JetBrains Dark", dark: true },
   { value: "cursor-light", label: "Cursor Light", dark: false },
   { value: "cursor-dark", label: "Cursor Dark", dark: true },
-  { value: "sinduk-light", label: "Sinduk Light", dark: false },
-  { value: "sinduk-dark", label: "Sinduk Dark", dark: true },
+  { value: "querymancer-light", label: "Querymancer Light", dark: false },
+  { value: "querymancer-dark", label: "Querymancer Dark", dark: true },
   { value: "claude-light", label: "Claude Code Light", dark: false },
   { value: "claude-dark", label: "Claude Code Dark", dark: true },
   { value: "custom", label: "Custom", dark: true },

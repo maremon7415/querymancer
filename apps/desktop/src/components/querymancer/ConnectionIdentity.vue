@@ -7,7 +7,7 @@ import type { ConnectionConfig } from "@/types/database";
 
 const props = defineProps<{ connection?: ConnectionConfig; database?: string; production: boolean }>();
 const { t } = useI18n();
-const name = computed(() => (props.connection ? connectionRedactedNameLabel(props.connection) : t("sinduk.noConnection")));
+const name = computed(() => (props.connection ? connectionRedactedNameLabel(props.connection) : t("querymancer.noConnection")));
 const place = computed(() => {
   if (!props.database || props.database === name.value) return "";
   return props.connection?.db_type === "redis" ? `db${props.database}` : props.database;
@@ -19,7 +19,7 @@ const place = computed(() => {
     <AppLogo class="logo" />
     <span class="name" :class="{ idle: !connection }" data-tauri-drag-region>{{ name }}</span>
     <span v-if="place" class="place" data-tauri-drag-region>{{ place }}</span>
-    <span v-if="production" class="tag" data-tauri-drag-region>{{ t("sinduk.productionTag") }}</span>
+    <span v-if="production" class="tag" data-tauri-drag-region>{{ t("querymancer.productionTag") }}</span>
   </div>
 </template>
 

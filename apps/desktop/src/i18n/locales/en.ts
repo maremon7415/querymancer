@@ -11162,7 +11162,7 @@ export default {
     selectTheme: "Select theme...",
     colorTheme: "Color Theme",
     selectColorTheme: "Select color theme...",
-    themePaletteSinduk: "Sinduk",
+    themePaletteQuerymancer: "Querymancer",
     themePalettePearl: "White",
     themePaletteMist: "Mist Gray",
     themePaletteGraphite: "Titanium Gray",

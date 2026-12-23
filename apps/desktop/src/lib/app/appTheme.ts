@@ -8,7 +8,7 @@ export const APP_CORNER_STYLE_STORAGE_KEY = "dbx-corner-style";
 
 export type AppThemeMode = "light" | "dark" | "system";
 export type AppThemeAppearance = "light" | "dark";
-export type AppThemePalette = "sinduk" | "pearl" | "mist" | "graphite" | "cobalt" | "sage" | "amber" | "blush" | "vscode" | "idea" | "xcode" | "jetbrains" | "cursor" | "claude" | "custom";
+export type AppThemePalette = "querymancer" | "pearl" | "mist" | "graphite" | "cobalt" | "sage" | "amber" | "blush" | "vscode" | "idea" | "xcode" | "jetbrains" | "cursor" | "claude" | "custom";
 export type AppCornerStyle = "none" | "small" | "large";
 
 export interface AppCustomUiColors {
@@ -159,7 +159,7 @@ export type AppThemePaletteOption = {
 };
 
 export const APP_THEME_PALETTES: AppThemePaletteOption[] = [
-  { value: "sinduk", labelKey: "settings.themePaletteSinduk", className: "theme-sinduk", previewColor: "#1b6f7a" },
+  { value: "querymancer", labelKey: "settings.themePaletteQuerymancer", className: "theme-querymancer", previewColor: "#1b6f7a" },
   { value: "pearl", labelKey: "settings.themePalettePearl", className: null, previewColor: "#ffffff" },
   { value: "mist", labelKey: "settings.themePaletteMist", className: "theme-soft", previewColor: "#e4eaf2" },
   { value: "graphite", labelKey: "settings.themePaletteGraphite", className: "theme-graphite", previewColor: "#d8dce4" },
@@ -204,7 +204,7 @@ export function normalizeAppThemePalette(value: string | null): AppThemePalette 
     value === "pearl"
   )
     return value;
-  return "sinduk";
+  return "querymancer";
 }
 
 export function normalizeAppCustomUiColors(value: unknown): AppCustomUiColors {

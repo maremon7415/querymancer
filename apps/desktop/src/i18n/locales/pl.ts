@@ -9418,7 +9418,7 @@ export default withEnglishFallback({
     selectTheme: "Wybierz motyw...",
     colorTheme: "Motyw kolorystyczny",
     selectColorTheme: "Wybierz motyw kolorystyczny...",
-    themePaletteSinduk: "Sinduk",
+    themePaletteQuerymancer: "Querymancer",
     themePalettePearl: "Biały",
     themePaletteMist: "Mglisty szary",
     themePaletteGraphite: "Tytanowy szary",

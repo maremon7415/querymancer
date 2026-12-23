@@ -15,7 +15,7 @@ use serde::{Deserialize, Serialize};
 use tauri::{AppHandle, Emitter, Manager};
 use tauri_plugin_updater::{Update, UpdaterBuilder, UpdaterExt};
 
-// Empty on purpose: with no endpoint the updater refuses to download, so upstream's DBX can never replace Sinduk.
+// Empty on purpose: with no endpoint the updater refuses to download, so upstream's DBX can never replace Querymancer.
 const OFFICIAL_UPDATE_ENDPOINTS: [&str; 0] = [];
 const BETA_UPDATE_ENDPOINTS: [&str; 0] = [];
 #[cfg(test)]

@@ -1103,21 +1103,21 @@ fn locale_family(locale: &str) -> LocaleFamily {
 
 fn tray_menu_labels_for_locale(locale: &str) -> (&'static str, &'static str) {
     match locale_family(locale) {
-        LocaleFamily::SimplifiedChinese => ("显示 Sinduk", "退出 Sinduk"),
-        LocaleFamily::TraditionalChinese => ("顯示 Sinduk", "退出 Sinduk"),
-        LocaleFamily::Thai => ("แสดง Sinduk", "ออกจาก Sinduk"),
-        LocaleFamily::Japanese => ("Sindukを表示", "Sindukを終了"),
-        LocaleFamily::Korean => ("Sinduk 표시", "Sinduk 종료"),
-        LocaleFamily::Azerbaijani => ("Sinduk-i göstər", "Sinduk-dən çıx"),
-        LocaleFamily::Spanish => ("Mostrar Sinduk", "Salir de Sinduk"),
-        LocaleFamily::Indonesian => ("Tampilkan Sinduk", "Keluar dari Sinduk"),
-        LocaleFamily::Italian => ("Mostra Sinduk", "Esci da Sinduk"),
-        LocaleFamily::French => ("Afficher Sinduk", "Quitter Sinduk"),
-        LocaleFamily::Turkish => ("Sinduk'i Göster", "Sinduk'ten Çık"),
-        LocaleFamily::Portuguese => ("Mostrar Sinduk", "Sair do Sinduk"),
-        LocaleFamily::Russian => ("Показать Sinduk", "Выйти из Sinduk"),
-        LocaleFamily::Polish => ("Pokaż Sinduk", "Zakończ Sinduk"),
-        LocaleFamily::English => ("Show Sinduk", "Quit Sinduk"),
+        LocaleFamily::SimplifiedChinese => ("显示 Querymancer", "退出 Querymancer"),
+        LocaleFamily::TraditionalChinese => ("顯示 Querymancer", "退出 Querymancer"),
+        LocaleFamily::Thai => ("แสดง Querymancer", "ออกจาก Querymancer"),
+        LocaleFamily::Japanese => ("Querymancerを表示", "Querymancerを終了"),
+        LocaleFamily::Korean => ("Querymancer 표시", "Querymancer 종료"),
+        LocaleFamily::Azerbaijani => ("Querymancer-i göstər", "Querymancer-dən çıx"),
+        LocaleFamily::Spanish => ("Mostrar Querymancer", "Salir de Querymancer"),
+        LocaleFamily::Indonesian => ("Tampilkan Querymancer", "Keluar dari Querymancer"),
+        LocaleFamily::Italian => ("Mostra Querymancer", "Esci da Querymancer"),
+        LocaleFamily::French => ("Afficher Querymancer", "Quitter Querymancer"),
+        LocaleFamily::Turkish => ("Querymancer'i Göster", "Querymancer'ten Çık"),
+        LocaleFamily::Portuguese => ("Mostrar Querymancer", "Sair do Querymancer"),
+        LocaleFamily::Russian => ("Показать Querymancer", "Выйти из Querymancer"),
+        LocaleFamily::Polish => ("Pokaż Querymancer", "Zakończ Querymancer"),
+        LocaleFamily::English => ("Show Querymancer", "Quit Querymancer"),
     }
 }
 
@@ -1215,8 +1215,10 @@ fn setup_desktop_tray<R: tauri::Runtime, M: Manager<R>>(
     _icon_theme: DesktopIconTheme,
 ) -> tauri::Result<()> {
     let menu = build_tray_menu(manager)?;
-    let mut tray =
-        TrayIconBuilder::<R>::with_id(DESKTOP_TRAY_ID).tooltip("Sinduk").menu(&menu).show_menu_on_left_click(false);
+    let mut tray = TrayIconBuilder::<R>::with_id(DESKTOP_TRAY_ID)
+        .tooltip("Querymancer")
+        .menu(&menu)
+        .show_menu_on_left_click(false);
     #[cfg(target_os = "macos")]
     {
         tray = tray.icon(MACOS_TRAY_ICON).icon_as_template(true);
@@ -1701,43 +1703,43 @@ mod tests {
 
     #[test]
     fn tray_menu_labels_follow_locale() {
-        assert_eq!(tray_menu_labels_for_locale("zh-CN"), ("显示 Sinduk", "退出 Sinduk"));
-        assert_eq!(tray_menu_labels_for_locale("zh_CN"), ("显示 Sinduk", "退出 Sinduk"));
-        assert_eq!(tray_menu_labels_for_locale("zh-Hans-CN"), ("显示 Sinduk", "退出 Sinduk"));
-        assert_eq!(tray_menu_labels_for_locale("zh"), ("显示 Sinduk", "退出 Sinduk"));
-        assert_eq!(tray_menu_labels_for_locale("zh-TW"), ("顯示 Sinduk", "退出 Sinduk"));
-        assert_eq!(tray_menu_labels_for_locale("zh-Hant-HK"), ("顯示 Sinduk", "退出 Sinduk"));
-        assert_eq!(tray_menu_labels_for_locale("zh-MO"), ("顯示 Sinduk", "退出 Sinduk"));
-        assert_eq!(tray_menu_labels_for_locale("ja-JP"), ("Sindukを表示", "Sindukを終了"));
-        assert_eq!(tray_menu_labels_for_locale("th-TH"), ("แสดง Sinduk", "ออกจาก Sinduk"));
-        assert_eq!(tray_menu_labels_for_locale("th_TH"), ("แสดง Sinduk", "ออกจาก Sinduk"));
-        assert_eq!(tray_menu_labels_for_locale("ko-KR"), ("Sinduk 표시", "Sinduk 종료"));
-        assert_eq!(tray_menu_labels_for_locale("az-AZ"), ("Sinduk-i göstər", "Sinduk-dən çıx"));
-        assert_eq!(tray_menu_labels_for_locale("es-ES"), ("Mostrar Sinduk", "Salir de Sinduk"));
-        assert_eq!(tray_menu_labels_for_locale("id-ID"), ("Tampilkan Sinduk", "Keluar dari Sinduk"));
-        assert_eq!(tray_menu_labels_for_locale("it-IT"), ("Mostra Sinduk", "Esci da Sinduk"));
-        assert_eq!(tray_menu_labels_for_locale("fr-FR"), ("Afficher Sinduk", "Quitter Sinduk"));
-        assert_eq!(tray_menu_labels_for_locale("pt-BR"), ("Mostrar Sinduk", "Sair do Sinduk"));
-        assert_eq!(tray_menu_labels_for_locale("tr-TR"), ("Sinduk'i Göster", "Sinduk'ten Çık"));
-        assert_eq!(tray_menu_labels_for_locale("ru-RU"), ("Показать Sinduk", "Выйти из Sinduk"));
-        assert_eq!(tray_menu_labels_for_locale("pl-PL"), ("Pokaż Sinduk", "Zakończ Sinduk"));
-        assert_eq!(tray_menu_labels_for_locale("pl_PL"), ("Pokaż Sinduk", "Zakończ Sinduk"));
-        assert_eq!(tray_menu_labels_for_locale("en-US"), ("Show Sinduk", "Quit Sinduk"));
+        assert_eq!(tray_menu_labels_for_locale("zh-CN"), ("显示 Querymancer", "退出 Querymancer"));
+        assert_eq!(tray_menu_labels_for_locale("zh_CN"), ("显示 Querymancer", "退出 Querymancer"));
+        assert_eq!(tray_menu_labels_for_locale("zh-Hans-CN"), ("显示 Querymancer", "退出 Querymancer"));
+        assert_eq!(tray_menu_labels_for_locale("zh"), ("显示 Querymancer", "退出 Querymancer"));
+        assert_eq!(tray_menu_labels_for_locale("zh-TW"), ("顯示 Querymancer", "退出 Querymancer"));
+        assert_eq!(tray_menu_labels_for_locale("zh-Hant-HK"), ("顯示 Querymancer", "退出 Querymancer"));
+        assert_eq!(tray_menu_labels_for_locale("zh-MO"), ("顯示 Querymancer", "退出 Querymancer"));
+        assert_eq!(tray_menu_labels_for_locale("ja-JP"), ("Querymancerを表示", "Querymancerを終了"));
+        assert_eq!(tray_menu_labels_for_locale("th-TH"), ("แสดง Querymancer", "ออกจาก Querymancer"));
+        assert_eq!(tray_menu_labels_for_locale("th_TH"), ("แสดง Querymancer", "ออกจาก Querymancer"));
+        assert_eq!(tray_menu_labels_for_locale("ko-KR"), ("Querymancer 표시", "Querymancer 종료"));
+        assert_eq!(tray_menu_labels_for_locale("az-AZ"), ("Querymancer-i göstər", "Querymancer-dən çıx"));
+        assert_eq!(tray_menu_labels_for_locale("es-ES"), ("Mostrar Querymancer", "Salir de Querymancer"));
+        assert_eq!(tray_menu_labels_for_locale("id-ID"), ("Tampilkan Querymancer", "Keluar dari Querymancer"));
+        assert_eq!(tray_menu_labels_for_locale("it-IT"), ("Mostra Querymancer", "Esci da Querymancer"));
+        assert_eq!(tray_menu_labels_for_locale("fr-FR"), ("Afficher Querymancer", "Quitter Querymancer"));
+        assert_eq!(tray_menu_labels_for_locale("pt-BR"), ("Mostrar Querymancer", "Sair do Querymancer"));
+        assert_eq!(tray_menu_labels_for_locale("tr-TR"), ("Querymancer'i Göster", "Querymancer'ten Çık"));
+        assert_eq!(tray_menu_labels_for_locale("ru-RU"), ("Показать Querymancer", "Выйти из Querymancer"));
+        assert_eq!(tray_menu_labels_for_locale("pl-PL"), ("Pokaż Querymancer", "Zakończ Querymancer"));
+        assert_eq!(tray_menu_labels_for_locale("pl_PL"), ("Pokaż Querymancer", "Zakończ Querymancer"));
+        assert_eq!(tray_menu_labels_for_locale("en-US"), ("Show Querymancer", "Quit Querymancer"));
         // Unknown and empty locales fall back to English; "ita" must not match "it".
-        assert_eq!(tray_menu_labels_for_locale("ita"), ("Show Sinduk", "Quit Sinduk"));
-        assert_eq!(tray_menu_labels_for_locale(""), ("Show Sinduk", "Quit Sinduk"));
+        assert_eq!(tray_menu_labels_for_locale("ita"), ("Show Querymancer", "Quit Querymancer"));
+        assert_eq!(tray_menu_labels_for_locale(""), ("Show Querymancer", "Quit Querymancer"));
     }
 
     #[test]
     fn app_menu_labels_follow_locale() {
-        assert_eq!(app_menu_quit_label("zh-CN", "Sinduk"), "退出 Sinduk");
-        assert_eq!(app_menu_quit_label("zh-TW", "Sinduk"), "退出 Sinduk");
-        assert_eq!(app_menu_quit_label("ja-JP", "Sinduk"), "Sindukを終了");
-        assert_eq!(app_menu_quit_label("th-TH", "Sinduk"), "ออกจาก Sinduk");
-        assert_eq!(app_menu_quit_label("th_TH", "Sinduk"), "ออกจาก Sinduk");
-        assert_eq!(app_menu_quit_label("ko-KR", "Sinduk"), "Sinduk 종료");
-        assert_eq!(app_menu_quit_label("tr-TR", "Sinduk"), "Sinduk Uygulamasından Çık");
-        assert_eq!(app_menu_quit_label("ru-RU", "Sinduk"), "Выйти из Sinduk");
+        assert_eq!(app_menu_quit_label("zh-CN", "Querymancer"), "退出 Querymancer");
+        assert_eq!(app_menu_quit_label("zh-TW", "Querymancer"), "退出 Querymancer");
+        assert_eq!(app_menu_quit_label("ja-JP", "Querymancer"), "Querymancerを終了");
+        assert_eq!(app_menu_quit_label("th-TH", "Querymancer"), "ออกจาก Querymancer");
+        assert_eq!(app_menu_quit_label("th_TH", "Querymancer"), "ออกจาก Querymancer");
+        assert_eq!(app_menu_quit_label("ko-KR", "Querymancer"), "Querymancer 종료");
+        assert_eq!(app_menu_quit_label("tr-TR", "Querymancer"), "Querymancer Uygulamasından Çık");
+        assert_eq!(app_menu_quit_label("ru-RU", "Querymancer"), "Выйти из Querymancer");
         assert_eq!(app_menu_quit_label("fr-FR", "DBX"), "Quitter DBX");
         assert_eq!(app_menu_quit_label("az-AZ", "DBX"), "DBX-dən çıx");
         assert_eq!(app_menu_quit_label("id-ID", "DBX"), "Keluar dari DBX");

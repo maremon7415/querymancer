@@ -79,21 +79,21 @@ function savedSqlPlace(item: WelcomeSavedSqlHistoryItem) {
     <div class="column">
       <header>
         <AppLogo class="logo" />
-        <h1>{{ t(isFirstRun ? "sinduk.home.firstTitle" : "sinduk.home.title") }}</h1>
+        <h1>{{ t(isFirstRun ? "querymancer.home.firstTitle" : "querymancer.home.title") }}</h1>
       </header>
 
       <form class="url" @submit.prevent="submitUrl">
-        <input v-model="url" type="text" spellcheck="false" autocomplete="off" :aria-label="t('sinduk.home.urlLabel')" :placeholder="t('sinduk.home.urlPlaceholder')" />
-        <Button type="submit" class="connect" :disabled="!url.trim()">{{ t("sinduk.home.connect") }}</Button>
+        <input v-model="url" type="text" spellcheck="false" autocomplete="off" :aria-label="t('querymancer.home.urlLabel')" :placeholder="t('querymancer.home.urlPlaceholder')" />
+        <Button type="submit" class="connect" :disabled="!url.trim()">{{ t("querymancer.home.connect") }}</Button>
       </form>
       <div class="ways">
-        <Button variant="outline" @click="emit('new-connection')"><Plus class="h-4 w-4" />{{ t("sinduk.home.newConnection") }}</Button>
+        <Button variant="outline" @click="emit('new-connection')"><Plus class="h-4 w-4" />{{ t("querymancer.home.newConnection") }}</Button>
         <LightDropdown
           model-value=""
           :items="importSources"
-          :aria-label="t('sinduk.home.importFrom')"
+          :aria-label="t('querymancer.home.importFrom')"
           :trigger-icon="Download"
-          :trigger-label="t('sinduk.home.importFrom')"
+          :trigger-label="t('querymancer.home.importFrom')"
           trigger-class="ways-import inline-flex h-8 items-center gap-2 rounded-md px-2.5 text-sm font-medium hover:bg-muted"
           trigger-icon-class="h-4 w-4"
           content-class="w-60"
@@ -107,15 +107,15 @@ function savedSqlPlace(item: WelcomeSavedSqlHistoryItem) {
       </div>
 
       <section v-if="isFirstRun">
-        <h2>{{ t("sinduk.home.pickEngine") }}</h2>
+        <h2>{{ t("querymancer.home.pickEngine") }}</h2>
         <div class="engines">
           <button v-for="engine in engines" :key="engine.type" type="button" @click="emit('open-engine', engine.type)"><DatabaseIcon :db-type="engine.type" class="h-6 w-6" />{{ engine.label }}</button>
         </div>
-        <button type="button" class="more" @click="emit('new-connection')">{{ t("sinduk.home.allEngines") }}</button>
+        <button type="button" class="more" @click="emit('new-connection')">{{ t("querymancer.home.allEngines") }}</button>
       </section>
 
       <section v-if="recentConnections.length">
-        <h2>{{ t("sinduk.home.recent") }}</h2>
+        <h2>{{ t("querymancer.home.recent") }}</h2>
         <ul>
           <li v-for="connection in recentConnections" :key="connection.id">
             <button type="button" class="row" :data-production="connection.is_production || undefined" :style="connection.color ? { '--paint': connection.color } : undefined" @click="emit('open-connection-query', connection.id)">
@@ -124,7 +124,7 @@ function savedSqlPlace(item: WelcomeSavedSqlHistoryItem) {
                 <strong>{{ connectionRedactedNameLabel(connection) }}</strong>
                 <small>{{ connectionSummary(connection) }}</small>
               </span>
-              <span v-if="connection.is_production" class="tag">{{ t("sinduk.productionTag") }}</span>
+              <span v-if="connection.is_production" class="tag">{{ t("querymancer.productionTag") }}</span>
               <ChevronRight class="go h-4 w-4" />
             </button>
           </li>
@@ -132,7 +132,7 @@ function savedSqlPlace(item: WelcomeSavedSqlHistoryItem) {
       </section>
 
       <section v-if="savedSqlHistoryItems.length">
-        <h2>{{ t("sinduk.home.savedQueries") }}</h2>
+        <h2>{{ t("querymancer.home.savedQueries") }}</h2>
         <ul>
           <li v-for="item in savedSqlHistoryItems" :key="item.id">
             <button type="button" class="row" @click="emit('open-saved-sql', item.id)">
@@ -147,7 +147,7 @@ function savedSqlPlace(item: WelcomeSavedSqlHistoryItem) {
         </ul>
       </section>
 
-      <button type="button" class="more" @click="emit('open-settings')">{{ t("sinduk.home.settings") }}</button>
+      <button type="button" class="more" @click="emit('open-settings')">{{ t("querymancer.home.settings") }}</button>
     </div>
   </div>
 </template>
@@ -268,10 +268,10 @@ ul {
   width: 4px;
   margin-block: 2px;
   border-radius: 2px;
-  background: var(--paint, var(--sinduk-rose, var(--destructive)));
+  background: var(--paint, var(--querymancer-rose, var(--destructive)));
 }
 .row[data-production]::before {
-  background: var(--sinduk-rose, var(--destructive));
+  background: var(--querymancer-rose, var(--destructive));
 }
 .row:hover {
   background: var(--accent);
@@ -296,7 +296,7 @@ small {
 }
 .tag {
   border-radius: 5px;
-  background: var(--sinduk-rose, var(--destructive));
+  background: var(--querymancer-rose, var(--destructive));
   padding: 1px 8px;
   font-size: 12px;
   font-weight: 600;

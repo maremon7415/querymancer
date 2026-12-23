@@ -11119,7 +11119,7 @@ export default withEnglishFallback({
     selectTheme: "选择主题...",
     colorTheme: "配色主题",
     selectColorTheme: "选择配色主题...",
-    themePaletteSinduk: "Sinduk",
+    themePaletteQuerymancer: "Querymancer",
     themePalettePearl: "洁白",
     themePaletteMist: "雾灰",
     themePaletteGraphite: "钛灰",

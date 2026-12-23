@@ -8995,7 +8995,7 @@ export default withEnglishFallback({
     selectTheme: "Pilih tema...",
     colorTheme: "Tema Warna",
     selectColorTheme: "Pilih tema warna...",
-    themePaletteSinduk: "Sinduk",
+    themePaletteQuerymancer: "Querymancer",
     themePalettePearl: "Putih",
     themePaletteMist: "Abu-abu Kabut",
     themePaletteGraphite: "Abu-abu Titanium",

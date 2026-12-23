@@ -684,7 +684,7 @@ defineExpose({
             <Loader2 v-if="activeTab.isCancelling" class="h-3.5 w-3.5 animate-spin" />
             <Square v-else-if="activeTab.isExecuting" class="h-3.5 w-3.5 fill-current" />
             <Play v-else class="h-3.5 w-3.5" />
-            {{ t(activeTab.isExecuting ? "sinduk.stop" : "sinduk.run") }}
+            {{ t(activeTab.isExecuting ? "querymancer.stop" : "querymancer.run") }}
           </Button>
         </TooltipTrigger>
         <TooltipContent>{{ activeTab.isExecuting ? t("toolbar.stopQuery") : executeShortcutTooltip }}</TooltipContent>

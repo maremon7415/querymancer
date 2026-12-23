@@ -1,6 +1,6 @@
 # Arch package from the finished .deb. In this folder, after `pnpm tauri bundle --bundles deb`:
-#   BUILDDIR=/tmp/sinduk-pkg PKGDEST=../../../target/release/bundle/arch makepkg -f
-pkgname=sinduk
+#   BUILDDIR=/tmp/querymancer-pkg PKGDEST=../../../target/release/bundle/arch makepkg -f
+pkgname=querymancer
 pkgver=0.6.84
 pkgrel=1
 pkgdesc='Database manager, a fork of DBX'
@@ -10,6 +10,6 @@ depends=(webkit2gtk-4.1 gtk3 libayatana-appindicator)
 options=(!strip !debug)
 
 package() {
-  bsdtar -xOf "$startdir/../../../target/release/bundle/deb/Sinduk_${pkgver}_amd64.deb" 'data.tar*' | bsdtar -xf - -C "$pkgdir"
-  install -Dm644 "$startdir"/../../../{LICENSE,NOTICE} -t "$pkgdir/usr/share/licenses/sinduk"
+  bsdtar -xOf "$startdir/../../../target/release/bundle/deb/Querymancer_${pkgver}_amd64.deb" 'data.tar*' | bsdtar -xf - -C "$pkgdir"
+  install -Dm644 "$startdir"/../../../{LICENSE,NOTICE} -t "$pkgdir/usr/share/licenses/querymancer"
 }

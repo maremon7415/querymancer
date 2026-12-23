@@ -1,6 +1,6 @@
 // Texts that only this fork has. Other languages fall back to English until someone translates them.
 export default {
-  sinduk: {
+  querymancer: {
     noConnection: "No database open",
     run: "Run",
     stop: "Stop",

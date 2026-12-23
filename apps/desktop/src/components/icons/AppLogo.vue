@@ -9,5 +9,5 @@ const logoSrc = computed(() => webPath(isBlackLogo.value ? "/logo-black.png" : "
 </script>
 
 <template>
-  <img :src="logoSrc" alt="Sinduk" :class="isBlackLogo ? 'dark:invert' : ''" />
+  <img :src="logoSrc" alt="Querymancer" :class="isBlackLogo ? 'dark:invert' : ''" />
 </template>

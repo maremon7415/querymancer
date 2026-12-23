@@ -75,7 +75,7 @@
  * emits none of them.
  */
 @import "./tokens.css";
-@import "./sinduk.css";
+@import "./querymancer.css";
 
 :root {
   --dbx-dialog-top-z-index: 50;

@@ -8131,7 +8131,7 @@ export default withEnglishFallback({
     selectTheme: "Tema seçin...",
     colorTheme: "Renk Teması",
     selectColorTheme: "Renk teması seçin...",
-    themePaletteSinduk: "Sinduk",
+    themePaletteQuerymancer: "Querymancer",
     themePalettePearl: "Beyaz",
     themePaletteMist: "Sis Grisi",
     themePaletteGraphite: "Titanyum Grisi",

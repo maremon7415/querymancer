@@ -25,8 +25,8 @@ import { EDITOR_TOOLBAR_ACTIONS } from "@/components/layout/editorToolbarActions
 import AppDialogs from "@/components/layout/AppDialogs.vue";
 import McpSqlApprovalDialog from "@/components/mcp/McpSqlApprovalDialog.vue";
 import DetachedTabHeader from "@/components/layout/DetachedTabHeader.vue";
-import ConnectionIdentity from "@/components/sinduk/ConnectionIdentity.vue";
-import HomeScreen from "@/components/sinduk/HomeScreen.vue";
+import ConnectionIdentity from "@/components/querymancer/ConnectionIdentity.vue";
+import HomeScreen from "@/components/querymancer/HomeScreen.vue";
 import type { ConfigTab } from "@/components/connection/ConnectionDialog.vue";
 import { useConnectionStore } from "@/stores/connectionStore";
 import { useQueryStore } from "@/stores/queryStore";

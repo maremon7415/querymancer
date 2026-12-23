@@ -729,7 +729,7 @@ export function useTabWindowTransfer(options: { canCloseEmptyWindow?: () => bool
     const detachedLabels = [currentWindowLabel.value, ...otherTabWindows.value.map((target) => target.label)].filter((label) => label !== "main").sort();
     const defaultName = window.label === "main" ? t("contextMenu.mainWindow") : t("contextMenu.detachedWindow", { number: detachedLabels.indexOf(window.label) + 1 });
     const windowName = workspaceWindowNames.value[window.label] || defaultName;
-    return window.title && window.title !== "Sinduk" ? `${windowName} · ${window.title}` : windowName;
+    return window.title && window.title !== "Querymancer" ? `${windowName} · ${window.title}` : windowName;
   }
 
   async function renameWorkspaceWindow(label: string, name: string) {

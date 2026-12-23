@@ -8362,10 +8362,10 @@ function openExternalUrl(url: string) {
                 </div>
 
                 <div v-if="!isPluginConnection" class="grid grid-cols-4 items-center gap-4">
-                  <Label for="connection-production" :class="connectionLabelClass">{{ t("sinduk.productionTag") }}</Label>
+                  <Label for="connection-production" :class="connectionLabelClass">{{ t("querymancer.productionTag") }}</Label>
                   <div class="col-span-3 flex items-center gap-3">
                     <Switch id="connection-production" :model-value="productionProtectionEnabled" aria-describedby="connection-production-hint" @update:model-value="setProductionProtectionEnabled" />
-                    <span id="connection-production-hint" class="text-xs leading-5 text-muted-foreground">{{ t("sinduk.productionHint") }}</span>
+                    <span id="connection-production-hint" class="text-xs leading-5 text-muted-foreground">{{ t("querymancer.productionHint") }}</span>
                   </div>
                 </div>
 

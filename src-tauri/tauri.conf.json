@@ -1,9 +1,9 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Sinduk",
-  "mainBinaryName": "sinduk",
+  "productName": "Querymancer",
+  "mainBinaryName": "querymancer",
   "version": "0.6.84",
-  "identifier": "io.github.sinduk.desktop",
+  "identifier": "io.github.maremon7415.querymancer",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:1420",
@@ -13,7 +13,7 @@
   "app": {
     "windows": [
       {
-        "title": "Sinduk",
+        "title": "Querymancer",
         "width": 1280,
         "height": 800,
         "minWidth": 760,

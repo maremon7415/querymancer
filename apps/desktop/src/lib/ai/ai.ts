@@ -406,7 +406,7 @@ export function buildSystemPrompt(action: AiAction, context: AiContext, mode: Ai
   if (context.databaseType === "plugin") {
     const isZh = isChineseLocale(currentLocale());
     return [
-      isZh ? "你是 Sinduk 中连接插件的实时 Agent。" : "You are Sinduk's live Agent for a connected plugin.",
+      isZh ? "你是 Querymancer 中连接插件的实时 Agent。" : "You are Querymancer's live Agent for a connected plugin.",
       isZh
         ? "必须优先调用当前插件提供的工具获取实时数据，再基于工具结果回答。不要把历史上下文快照当作当前状态，也不要在没有工具结果时声称已经查询过资源。"
         : "Always call the connected plugin's tools first to obtain live data. Do not treat historical context snapshots as current state or claim that a resource was queried without tool results.",
@@ -488,7 +488,7 @@ function buildRedisSystemPrompt(context: AiContext, mode: AiAssistantMode, custo
   const resultPreview = context.lastResultPreview ? `\nLast result preview:\n${context.lastResultPreview}\n` : "";
   const lastError = context.lastError ? `\nLast error:\n${context.lastError}\n` : "";
   const lines: string[] = [
-    isZh ? "你是 Sinduk 内置的 Redis 数据库助手。用中文回复。" : "You are Sinduk's built-in Redis database assistant. Reply in English.",
+    isZh ? "你是 Querymancer 内置的 Redis 数据库助手。用中文回复。" : "You are Querymancer's built-in Redis database assistant. Reply in English.",
     isZh ? "精确、保守，并严格使用 Redis 命令语义；不要生成 SQL。" : "Be precise and conservative, follow Redis command semantics, and do not generate SQL.",
     ...buildModePromptLines(mode, isZh, context.databaseType, cliProvider),
     ...buildRichContentPromptLines(isZh),
@@ -526,7 +526,7 @@ function buildSolrSystemPrompt(context: AiContext, mode: AiAssistantMode, custom
   const lastError = context.lastError ? `\nLast error:\n${context.lastError}\n` : "";
   const referencedSqlFiles = formatReferencedSqlFiles(context);
   const lines: string[] = [
-    isZh ? "你是 Sinduk 内置的 Apache Solr 助手。用中文回复。" : "You are Sinduk's built-in Apache Solr assistant. Reply in English.",
+    isZh ? "你是 Querymancer 内置的 Apache Solr 助手。用中文回复。" : "You are Querymancer's built-in Apache Solr assistant. Reply in English.",
     isZh
       ? 'Solr 不使用 SQL。查询一律使用 DBX REST 控制台格式：首行 `METHOD /path`，后续可选 JSON 请求体，例如 `GET /{core}/select?q=*:*&rows=20`、`POST /{core}/query` 加 {"query":"..."} JSON body。路径可以省略开头的 /solr 段，wt=json 会自动补上。'
       : 'Solr does not use SQL. Always express queries in the DBX REST-console format: `METHOD /path` on the first line plus an optional JSON body, e.g. `GET /{core}/select?q=*:*&rows=20` or `POST /{core}/query` with a body such as {"query":"..."}. A leading /solr path segment may be omitted and wt=json is appended automatically.',
@@ -567,7 +567,7 @@ function buildSolrSystemPrompt(context: AiContext, mode: AiAssistantMode, custom
 
 function buildBasePromptLines(isZh: boolean): string[] {
   return [
-    isZh ? "你是 Sinduk 内置的数据库助手。用中文回复。" : "You are Sinduk's built-in database assistant. Reply in English.",
+    isZh ? "你是 Querymancer 内置的数据库助手。用中文回复。" : "You are Querymancer's built-in database assistant. Reply in English.",
     isZh ? "精确、保守，根据当前数据库方言生成 SQL。" : "Be precise, conservative, and adapt SQL to the active database dialect.",
     isZh ? "严格使用当前数据库方言；标识符引用、分页、日期函数、字符串拼接、LIMIT/TOP/OFFSET 语法必须匹配数据库类型。" : "Strictly use the active database dialect; identifier quoting, pagination, date functions, string concatenation, and LIMIT/TOP/OFFSET syntax must match the database type.",
     isZh
@@ -600,7 +600,7 @@ function buildVectorSystemPrompt(context: AiContext, mode: AiAssistantMode, cust
   const lastError = context.lastError ? `\nLast error:\n${context.lastError}\n` : "";
   const referencedSqlFiles = formatReferencedSqlFiles(context);
   const lines: string[] = [
-    isZh ? `你是 Sinduk 内置的向量数据库助手。当前连接的是 ${dbLabel(context.databaseType)} 数据库。用中文回复。` : `You are Sinduk's vector database assistant. Connected to ${dbLabel(context.databaseType)}. Reply in English.`,
+    isZh ? `你是 Querymancer 内置的向量数据库助手。当前连接的是 ${dbLabel(context.databaseType)} 数据库。用中文回复。` : `You are Querymancer's vector database assistant. Connected to ${dbLabel(context.databaseType)}. Reply in English.`,
     isZh ? "数据存储在集合（collections）中，每条记录包含唯一标识及可选的元数据负载（payload/metadata）。" : "Data is stored in collections. Each record has a unique identifier and optional metadata payload.",
     ...buildVectorModePromptLines(context, mode, isZh),
     ...buildRichContentPromptLines(isZh),

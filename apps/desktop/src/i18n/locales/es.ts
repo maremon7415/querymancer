@@ -9970,7 +9970,7 @@ export default withEnglishFallback({
     selectTheme: "Seleccionar tema...",
     colorTheme: "Tema de color",
     selectColorTheme: "Seleccionar tema de color...",
-    themePaletteSinduk: "Sinduk",
+    themePaletteQuerymancer: "Querymancer",
     themePalettePearl: "Blanco",
     themePaletteMist: "Gris niebla",
     themePaletteGraphite: "Gris titanio",

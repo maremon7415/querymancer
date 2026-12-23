@@ -10116,7 +10116,7 @@ export default withEnglishFallback({
     selectTheme: "テーマを選択...",
     colorTheme: "配色テーマ",
     selectColorTheme: "配色テーマを選択...",
-    themePaletteSinduk: "Sinduk",
+    themePaletteQuerymancer: "Querymancer",
     themePalettePearl: "白",
     themePaletteMist: "霧灰",
     themePaletteGraphite: "チタングレー",

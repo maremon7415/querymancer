@@ -11686,7 +11686,7 @@ export default withEnglishFallback({
     selectTheme: "เลือกธีม…",
     colorTheme: "ธีมสี",
     selectColorTheme: "เลือกธีมสี…",
-    themePaletteSinduk: "Sinduk",
+    themePaletteQuerymancer: "Querymancer",
     themePalettePearl: "ขาว",
     themePaletteMist: "เทาหมอก",
     themePaletteGraphite: "เทาไทเทเนียม",

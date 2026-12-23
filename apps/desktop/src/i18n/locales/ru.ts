@@ -11310,7 +11310,7 @@ export default withEnglishFallback({
     selectTheme: "Выбрать тему...",
     colorTheme: "Цветовая тема",
     selectColorTheme: "Выбрать цветовую тему...",
-    themePaletteSinduk: "Sinduk",
+    themePaletteQuerymancer: "Querymancer",
     themePalettePearl: "Белый",
     themePaletteMist: "Туманно-серый",
     themePaletteGraphite: "Титаново-серый",

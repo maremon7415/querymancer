@@ -553,7 +553,7 @@ export const IDE_EDITOR_THEMES = {
     attribute: "#aaa0fa",
     className: "#efb080",
   },
-  sindukLight: {
+  querymancerLight: {
     dark: false,
     background: "#fafcfc",
     foreground: "#15292f",
@@ -585,7 +585,7 @@ export const IDE_EDITOR_THEMES = {
     className: "#544f98",
     keywordBold: true,
   },
-  sindukDark: {
+  querymancerDark: {
     dark: true,
     background: "#14252b",
     foreground: "#e0ecec",
@@ -873,8 +873,8 @@ export function resolveEditorTheme(theme: EditorTheme, appAppearance: AppThemeAp
         return appAppearance === "dark" ? "jetbrains-dark" : "jetbrains-light";
       case "cursor":
         return appAppearance === "dark" ? "cursor-dark" : "cursor-light";
-      case "sinduk":
-        return appAppearance === "dark" ? "sinduk-dark" : "sinduk-light";
+      case "querymancer":
+        return appAppearance === "dark" ? "querymancer-dark" : "querymancer-light";
       case "claude":
         return appAppearance === "dark" ? "claude-dark" : "claude-light";
       case "custom":
@@ -919,8 +919,8 @@ const SQL_ACTIVE_LINE_COLORS: Record<Exclude<EditorTheme, "app" | "custom">, str
   "jetbrains-dark": "#32353d",
   "cursor-light": "#e5e5e5",
   "cursor-dark": "#2e2e2e",
-  "sinduk-light": "#eaf3f3",
-  "sinduk-dark": "#1e363e",
+  "querymancer-light": "#eaf3f3",
+  "querymancer-dark": "#1e363e",
   "claude-light": "#f0e2d4",
   "claude-dark": "#36302b",
 };
@@ -975,10 +975,10 @@ export async function loadEditorTheme(theme: EditorTheme, appAppearance: AppThem
       return loadIdeEditorTheme(IDE_EDITOR_THEMES.cursorLight);
     case "cursor-dark":
       return loadIdeEditorTheme(IDE_EDITOR_THEMES.cursorDark);
-    case "sinduk-light":
-      return loadIdeEditorTheme(IDE_EDITOR_THEMES.sindukLight);
-    case "sinduk-dark":
-      return loadIdeEditorTheme(IDE_EDITOR_THEMES.sindukDark);
+    case "querymancer-light":
+      return loadIdeEditorTheme(IDE_EDITOR_THEMES.querymancerLight);
+    case "querymancer-dark":
+      return loadIdeEditorTheme(IDE_EDITOR_THEMES.querymancerDark);
     case "claude-light":
       return loadIdeEditorTheme(IDE_EDITOR_THEMES.claudeLight);
     case "claude-dark":

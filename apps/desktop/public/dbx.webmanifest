@@ -1,6 +1,6 @@
 {
-  "name": "Sinduk",
-  "short_name": "Sinduk",
+  "name": "Querymancer",
+  "short_name": "Querymancer",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

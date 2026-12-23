@@ -8246,7 +8246,7 @@ export default withEnglishFallback({
     selectTheme: "Tema seç...",
     colorTheme: "Rəng teması",
     selectColorTheme: "Rəng teması seç...",
-    themePaletteSinduk: "Sinduk",
+    themePaletteQuerymancer: "Querymancer",
     themePalettePearl: "Ağ",
     themePaletteMist: "Duman bozu",
     themePaletteGraphite: "Titan bozu",
