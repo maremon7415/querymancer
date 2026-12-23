@@ -12,28 +12,33 @@ jobs:
     name: ${{ matrix.target }}
     strategy:
       fail-fast: false
+      # The time limits keep one run of a private repository under $11, below the $12 a free account gets each month (rates of December 2026).
+      # Intel Macs (macos-15-intel, x86_64-apple-darwin) do not fit in that; add them when the repository is public, where builds are free.
       matrix:
         include:
           - os: ubuntu-22.04
             target: x86_64-unknown-linux-gnu
             bundles: deb,rpm,appimage
+            minutes: 180
           - os: macos-latest
             target: aarch64-apple-darwin
             bundles: dmg
-          - os: macos-15-intel
-            target: x86_64-apple-darwin
-            bundles: dmg
+            minutes: 120
           - os: windows-2022
             target: x86_64-pc-windows-msvc
             bundles: nsis
+            minutes: 180
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 180
+    timeout-minutes: ${{ matrix.minutes }}
     env:
       CARGO_INCREMENTAL: "0"
-      # Fat LTO needs more memory than a 16 GB runner has to spare.
+      # Private repositories get 2 cores and 8 GB, too little for link time optimization.
+      CARGO_BUILD_JOBS: "2"
       CARGO_PROFILE_RELEASE_LTO: "off"
       CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
       LINUXDEPLOY_EXCLUDED_LIBRARIES: "libwayland-*.so*;libxkbcommon.so*;libxcb-randr.so*;libxcb-render.so*;libxcb-shm.so*;libXau.so*;libXdmcp.so*"
+      # Signs without a certificate: Apple Silicon refuses to open a downloaded app that has no signature at all.
+      APPLE_SIGNING_IDENTITY: "-"
     steps:
       - uses: actions/checkout@v7
 
@@ -48,6 +53,19 @@ jobs:
       - uses: dtolnay/rust-toolchain@1.97.1
         with:
           targets: ${{ matrix.target }}
+
+      # A second try then does not compile every dependency again.
+      - uses: swatinem/rust-cache@v2
+        with:
+          cache-on-failure: true
+
+      - name: Add swap
+        if: runner.os == 'Linux'
+        run: |
+          sudo fallocate -l 10G /mnt/swapfile2
+          sudo chmod 600 /mnt/swapfile2
+          sudo mkswap /mnt/swapfile2
+          sudo swapon /mnt/swapfile2
 
       - name: Install Linux build packages and AppImage tools
         if: runner.os == 'Linux'
@@ -69,3 +87,4 @@ jobs:
             target/${{ matrix.target }}/release/bundle/**/*.dmg
             target/${{ matrix.target }}/release/bundle/**/*-setup.exe
           if-no-files-found: error
+          retention-days: 3

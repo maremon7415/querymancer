@@ -59,7 +59,8 @@ one that built it. An AppImage for older systems comes from the GitHub build bel
 
 ### Mac and Windows
 
-These need their own system, so they are built on GitHub: push this repository, open Actions, and run "Sinduk installers" by hand.
+These need their own system, so they are built on GitHub: open Actions there and run "Sinduk installers" by hand. It has never run yet.
+A private repository uses the free monthly credit, so it builds only Linux, Windows and Apple Silicon; the workflow says how to add Intel Macs.
 The packages are unsigned: macOS and Windows will warn on first start until we have signing certificates.
 
 ## Taking a new DBX version
