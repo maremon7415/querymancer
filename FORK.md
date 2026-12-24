@@ -61,6 +61,9 @@ pnpm tauri bundle --bundles deb,rpm,appimage
 cd src-tauri/linux/arch && BUILDDIR=/tmp/querymancer-pkg PKGDEST=../../../target/release/bundle/arch makepkg -f
 ```
 
+Set `NO_STRIP=true` for the AppImage, because its tools cannot strip libraries from a new Arch Linux. Tauri's GTK step also fails there when
+`/usr/lib/gdk-pixbuf-2.0` does not exist; then put the new program into an unpacked older AppImage and pack that again.
+
 The .deb and .rpm need glibc 2.38 or newer. The AppImage also carries this computer's WebKit, so it only runs on systems as new as the
 one that built it. An AppImage for older systems comes from the GitHub build below, which uses Ubuntu 22.04.
 
@@ -103,6 +106,9 @@ git fetch upstream --tags
 git merge --no-commit upstream/main
 git rm -rqf --ignore-unmatch docs examples .github && git checkout HEAD -- .github README.md CONTRIBUTING.md SECURITY.md
 ```
+
+The app needs two files from DBX's `docs/public/` while it compiles. Ours are in `src-tauri/installers/`; copy newer versions there with
+`git show upstream/main:docs/public/install-mcp.sh`, and the same for `.ps1`.
 
 The last line drops the documents and automation that DBX changed and keeps ours. Resolve what is left and commit. Then check that `src-tauri/tauri.conf.json` still has our id and empty updater endpoints.
 

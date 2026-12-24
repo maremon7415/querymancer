@@ -5,9 +5,9 @@ use std::time::{Duration, Instant};
 
 const HOMEBREW_FORMULA: &str = "t8y2/tap/dbx-mcp";
 #[cfg(not(windows))]
-const INSTALLER_SCRIPT: &str = include_str!("../../../docs/public/install-mcp.sh");
+const INSTALLER_SCRIPT: &str = include_str!("../../installers/install-mcp.sh");
 #[cfg(windows)]
-const INSTALLER_SCRIPT: &str = include_str!("../../../docs/public/install-mcp.ps1");
+const INSTALLER_SCRIPT: &str = include_str!("../../installers/install-mcp.ps1");
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum NativeInstallationKind {
