@@ -405,7 +405,8 @@ export function parseConnectionDeepLink(value: string, options: ConnectionDeepLi
   const draft: ConnectionDeepLinkDraft = rawConnectionUrl
     ? draftFromConnectionUrl(rawConnectionUrl, preferredProfile)
     : (() => {
-        const profile = connectionProfileForScheme(preferredProfile || "mysql");
+        // SQLite is a file, so the list of connection URL schemes does not have it.
+        const profile = preferredProfile === "sqlite" ? { type: "sqlite" as const, profile: "sqlite", label: "SQLite", defaultPort: 0 } : connectionProfileForScheme(preferredProfile || "mysql");
         if (profile) {
           return {
             dbType: profile.type,

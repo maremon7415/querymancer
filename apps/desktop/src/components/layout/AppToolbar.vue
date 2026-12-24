@@ -989,7 +989,7 @@ function setSqlLibraryMorphToBookmarkRef(el: unknown): void {
     <slot name="identity" />
     <a
       v-if="!isDesktop && webLogoPosition === 'left'"
-      href="https://dbxio.com"
+      href="https://github.com/maremon7415/querymancer"
       target="_blank"
       rel="noopener noreferrer"
       class="flex items-center gap-1.5 h-8 px-2 rounded-md hover:bg-muted/60 transition-colors shrink-0 select-none mr-0.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
@@ -1318,7 +1318,7 @@ function setSqlLibraryMorphToBookmarkRef(el: unknown): void {
 
     <a
       v-if="!isDesktop && webLogoPosition === 'right'"
-      href="https://dbxio.com"
+      href="https://github.com/maremon7415/querymancer"
       target="_blank"
       rel="noopener noreferrer"
       class="flex items-center gap-1.5 h-8 px-2 rounded-md hover:bg-muted/60 transition-colors shrink-0 select-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"

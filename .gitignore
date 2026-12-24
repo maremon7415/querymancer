@@ -35,11 +35,6 @@ plugins/jdbc/bin/main/
 plugins/jdbc/bin/test/
 plugins/jdbc/dist/
 packages/plugin-cli/sdk-root/
-docs/.next/
-docs/out/
-docs/.source/
-docs/superpowers/
-/docs/aegis/
 src-tauri/*.dylib
 
 # Python
@@ -60,10 +55,9 @@ Thumbs.db
 # GitHub (keep workflows)
 .github/*
 !.github/CODEOWNERS
-!.github/FUNDING.yml
 !.github/workflows/
 !.github/scripts/
-!.github/ui-preview/
+!.github/images/
 !.github/ISSUE_TEMPLATE/
 
 # Env

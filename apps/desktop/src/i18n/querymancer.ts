@@ -4,8 +4,8 @@ export default {
     noConnection: "No database open",
     run: "Run",
     stop: "Stop",
+    sourceCode: "Source code and help",
     builtOnDbx: "Built on DBX, open source",
-    dbxDocs: "DBX documentation",
     productionTag: "Production",
     productionHint: "Turns the window frame red and asks before anything is changed.",
     home: {

@@ -14,10 +14,17 @@ Querymancer is built on [DBX](https://github.com/t8y2/dbx) (forked at v0.6.84, c
 - **Updates are off:** an update check never contacts DBX and always says "up to date", and the app hides its own
   update choices and DBX's release list (`apps/desktop/src/lib/app/appUpdatesEnabled.ts`). Turn it back on only with our own release feed and
   signing key, otherwise DBX's packages would replace this app.
+- **No sponsors:** DBX offers its sponsors' AI services in Settings. That list is empty here (`AI_PROVIDER_PARTNER_PRESETS`).
+- **No install reports:** DBX tells its server about every plugin install, with a random id for the computer. We removed that code.
+- **No DBX documents, website or automation:** `docs/`, `examples/`, the store listings under `deploy/` and nearly all of `.github/` are gone.
 
 ## What still comes from DBX
 
-- Database drivers (JDBC), plugins and the DBX MCP server are downloaded from DBX's servers.
+- Database drivers (JDBC), plugins and the DBX MCP server are downloaded from DBX's servers. A few seconds after each start the app
+  asks DBX's servers, GitHub and npm for newer versions of them (`runUpdateNotificationChecks` in `App.vue`).
+- The Windows messages for a missing or old WebView2 (`src-tauri/src/startup_messages.rs`) still say DBX and point to DBX's download page.
+- Parts of the program keep their DBX names in the code (`crates/dbx-*`, `packages/`, `agents/`, `plugins/`), and so do their technical notes.
+- `flake.nix` (Nix) and the web version (`crates/dbx-web`, `deploy/Dockerfile`) are DBX's. We have not built or tried them.
 - On Windows 7 the installer sends people to the DBX download, because there is no Querymancer build for it.
 - The keyring service name, the `dbx://` link scheme and the `DBX_*` environment names are unchanged, because those
   downloads depend on them.
@@ -91,11 +98,13 @@ The packages are unsigned: macOS and Windows will warn on first start until we h
 ## Taking a new DBX version
 
 ```bash
+git remote add upstream https://github.com/t8y2/dbx.git   # only the first time
 git fetch upstream --tags
-git merge upstream/main
+git merge --no-commit upstream/main
+git rm -rqf --ignore-unmatch docs examples .github && git checkout HEAD -- .github README.md CONTRIBUTING.md SECURITY.md
 ```
 
-Then check that `src-tauri/tauri.conf.json` still has our id and empty updater endpoints.
+The last line drops the documents and automation that DBX changed and keeps ours. Resolve what is left and commit. Then check that `src-tauri/tauri.conf.json` still has our id and empty updater endpoints.
 
 `pnpm typecheck` needs `NODE_OPTIONS=--max-old-space-size=8192`. If it dies with "Maximum call stack size exceeded", that is the
 compiler running out of stack, not a type error: run it again, or run `vue-tsc` with `node --stack-size=3900`.

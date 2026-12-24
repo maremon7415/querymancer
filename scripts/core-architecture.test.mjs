@@ -90,18 +90,8 @@ test("core owns application orchestration in real business directories", () => {
 });
 
 test("transfer entrypoints delegate orchestration to the core runner", () => {
-  const entrypoints = [
-    "src-tauri/src/commands/transfer.rs",
-    "crates/dbx-web/src/routes/transfer.rs",
-  ];
-  const orchestrationCalls = [
-    "rename_tables_to_backup",
-    "transfer_postgres_schema_dependencies",
-    "clear_foreign_key_linked_overwrite_targets",
-    "transfer_table_with_result",
-    "transfer_schema_objects",
-    "drop_backup_tables",
-  ];
+  const entrypoints = ["src-tauri/src/commands/transfer.rs", "crates/dbx-web/src/routes/transfer.rs"];
+  const orchestrationCalls = ["rename_tables_to_backup", "transfer_postgres_schema_dependencies", "clear_foreign_key_linked_overwrite_targets", "transfer_table_with_result", "transfer_schema_objects", "drop_backup_tables"];
 
   for (const entrypoint of entrypoints) {
     const source = read(entrypoint);
@@ -158,18 +148,6 @@ test("Docker dependency caching and Nix include the full workspace", () => {
   }
   assert.ok(dockerfile.includes("dbx-sqlite-worker/src/main.rs"));
   assert.match(read("flake.nix"), /src = pkgs\.lib\.cleanSource \.\/\.;/);
-});
-
-test("CI and release tracking follow the new source owners", () => {
-  const ci = read(".github/workflows/ci.yml");
-  assert.ok(ci.includes("node --test scripts/core-architecture.test.mjs"));
-  assert.ok(ci.includes("'crates/**'"));
-  for (const input of ["plugins/dialects/**", "plugins/connection-types/**", "crates/dbx-driver-agent/assets/agent-protocol-v2.json"]) {
-    assert.ok(ci.includes(`'${input}'`), `CI misses ${input}`);
-  }
-  assert.ok(read("scripts/release.mjs").includes('"crates/dbx-driver-mongodb/src/mongo_shell.rs"'));
-  assert.ok(read("scripts/release.mjs").includes('"skills/dbx/"'));
-  assert.ok(ci.includes("'skills/dbx/**'"));
 });
 
 test("the standalone DuckDB lockfile includes core's internal dependency closure", () => {

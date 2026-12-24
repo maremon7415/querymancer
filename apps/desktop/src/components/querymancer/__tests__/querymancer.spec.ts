@@ -4,6 +4,7 @@ import { brandMessages } from "@/i18n";
 import en from "@/i18n/locales/en";
 import querymancer from "@/i18n/querymancer";
 import { APP_THEME_PALETTES, normalizeAppThemePalette } from "@/lib/app/appTheme";
+import { parseConnectionDeepLink } from "@/lib/connection/connectionDeepLink";
 import { DATA_GRID_DARK_STRIPED_ROW_BG, resolveDataGridPaintTheme } from "@/lib/dataGrid/dataGridPaintTheme";
 
 describe("Querymancer branding", () => {
@@ -24,6 +25,10 @@ describe("Querymancer branding", () => {
     expect(normalizeAppThemePalette(null)).toBe("querymancer");
     expect(normalizeAppThemePalette("cobalt")).toBe("cobalt");
     expect(APP_THEME_PALETTES[0].className).toBe("theme-querymancer");
+  });
+
+  it.each(["postgres", "mysql", "sqlite", "sqlserver", "mongodb", "redis"])("opens the connection form for the %s button on the home screen", (type) => {
+    expect(parseConnectionDeepLink(`dbx://connection/new?type=${type}`)?.dbType).toBe(type);
   });
 
   it("lets a palette theme the dark grid without changing upstream's palettes", () => {

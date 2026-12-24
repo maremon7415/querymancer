@@ -4312,7 +4312,7 @@ function changeActiveSchema(tabId: string, schema: string | undefined) {
 }
 
 function openGitHub() {
-  openUrl("https://github.com/t8y2/dbx");
+  openUrl("https://github.com/maremon7415/querymancer");
 }
 
 function setSidebarOpen(open: boolean) {

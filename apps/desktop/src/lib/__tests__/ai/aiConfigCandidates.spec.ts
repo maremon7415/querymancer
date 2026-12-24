@@ -28,8 +28,7 @@ describe("aiConfigCandidates", () => {
     expect(isAiConfigModelCandidate(config({ provider: "openai-compatible" }), false)).toBe(true);
   });
 
-  it("resolves the required-key rule from provider and endpoint, matching the model selector", () => {
-    expect(getAiConfigRequiresApiKey("openai-compatible", "https://apinebula.ai/v1")).toBe(true);
+  it("does not require a key for a local endpoint", () => {
     expect(getAiConfigRequiresApiKey("openai-compatible", "http://localhost:8000/v1")).toBe(false);
   });
 });

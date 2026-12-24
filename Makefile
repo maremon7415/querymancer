@@ -3,7 +3,7 @@
 PNPM ?= pnpm
 TAURI_DEV_PORT ?= 1420
 
-.PHONY: help install docs-install check-tauri-dev-port dev dev-fast dev-web dev-backend build package clean docs docs-build check test cargo-check-fast cargo-test-fast db db-list db-verify db-down db-reset db-check db-completion
+.PHONY: help install check-tauri-dev-port dev dev-fast dev-web dev-backend build package clean check test cargo-check-fast cargo-test-fast db db-list db-verify db-down db-reset db-check db-completion
 
 export DB
 export DB_VERSION
@@ -15,9 +15,6 @@ export CONFIRM
 
 node_modules/.modules.yaml: package.json pnpm-lock.yaml
 	$(PNPM) install --frozen-lockfile
-
-docs/node_modules/.modules.yaml: docs/package.json docs/pnpm-lock.yaml docs/pnpm-workspace.yaml $(wildcard docs/patches/*.patch)
-	cd docs && $(PNPM) install --frozen-lockfile
 
 help:
 	@printf '%s\n' 'DBX development targets:'
@@ -33,9 +30,6 @@ help:
 	@printf '  %-23s %s\n' 'make clean' 'Remove local Rust build artifacts and caches'
 	@printf '%s\n' ''
 	@printf '%s\n' 'Docs:'
-	@printf '  %-23s %s\n' 'make docs' 'Start the documentation site development server'
-	@printf '  %-23s %s\n' 'make docs-build' 'Build the documentation site'
-	@printf '  %-23s %s\n' 'make docs-install' 'Install documentation site dependencies'
 	@printf '%s\n' ''
 	@printf '%s\n' 'Checks:'
 	@printf '  %-23s %s\n' 'make check' 'Run project checks'
@@ -57,9 +51,6 @@ help:
 
 install:
 	$(PNPM) install --frozen-lockfile
-
-docs-install:
-	cd docs && $(PNPM) install --frozen-lockfile
 
 ifeq ($(OS),Windows_NT)
 check-tauri-dev-port:
@@ -98,12 +89,6 @@ package: node_modules/.modules.yaml
 
 clean:
 	cargo clean
-
-docs: docs/node_modules/.modules.yaml
-	cd docs && ./node_modules/.bin/next dev --hostname 127.0.0.1
-
-docs-build: docs/node_modules/.modules.yaml
-	cd docs && ./node_modules/.bin/next build && node scripts/generate-sitemap.mjs
 
 check: node_modules/.modules.yaml
 	$(PNPM) check

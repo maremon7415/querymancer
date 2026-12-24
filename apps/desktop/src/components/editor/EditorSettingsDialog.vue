@@ -15344,19 +15344,19 @@ LIMIT 100;</pre>
               </div>
 
               <div class="grid gap-3 sm:grid-cols-2">
+                <button type="button" class="rounded-lg border p-4 text-left transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" @click="openExternalUrl('https://github.com/maremon7415/querymancer')">
+                  <div class="flex items-center gap-2 text-sm font-medium">
+                    {{ t("querymancer.sourceCode") }}
+                    <ExternalLink class="ml-auto h-3.5 w-3.5 text-muted-foreground" />
+                  </div>
+                  <div class="mt-1 text-sm text-primary">github.com/maremon7415/querymancer</div>
+                </button>
                 <button type="button" class="rounded-lg border p-4 text-left transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" @click="openExternalUrl('https://github.com/t8y2/dbx')">
                   <div class="flex items-center gap-2 text-sm font-medium">
                     {{ t("querymancer.builtOnDbx") }}
                     <ExternalLink class="ml-auto h-3.5 w-3.5 text-muted-foreground" />
                   </div>
                   <div class="mt-1 text-sm text-primary">github.com/t8y2/dbx</div>
-                </button>
-                <button type="button" class="rounded-lg border p-4 text-left transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" @click="openExternalUrl('https://dbxio.com')">
-                  <div class="flex items-center gap-2 text-sm font-medium">
-                    {{ t("querymancer.dbxDocs") }}
-                    <ExternalLink class="ml-auto h-3.5 w-3.5 text-muted-foreground" />
-                  </div>
-                  <div class="mt-1 text-sm text-primary">dbxio.com</div>
                 </button>
               </div>
             </section>
@@ -15455,7 +15455,7 @@ LIMIT 100;</pre>
           <RefreshCw v-else class="mr-1 h-3 w-3" />
           {{ t("settings.mcpRefresh") }}
         </Button>
-        <Button variant="outline" @click="openExternalUrl('https://dbxio.com/cn/docs/mcp')">
+        <Button variant="outline" @click="openExternalUrl('https://dbxio.com/en/docs/mcp')">
           <ExternalLink class="mr-1 h-3 w-3" />
           {{ t("settings.mcpGuide") }}
         </Button>

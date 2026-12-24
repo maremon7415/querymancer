@@ -130,7 +130,7 @@ test("groups database versions and shows every container-to-host port mapping", 
 
 test("discovers all public Make targets for shell completion", () => {
   const targets = discoverMakeTargets();
-  for (const target of ["help", "build", "test", "docs", "db", "db-verify", "db-completion"]) {
+  for (const target of ["help", "build", "test", "db", "db-verify", "db-completion"]) {
     assert.ok(targets.includes(target), `missing Make target: ${target}`);
   }
   assert.equal(new Set(targets).size, targets.length);
@@ -558,13 +558,4 @@ test("reports missing smoke structures without throwing a TypeError", () => {
   recipe.smoke = {};
   assert.doesNotThrow(() => validateRecipe(recipe));
   assert.match(validateRecipe(recipe).join("; "), /smoke\.steps must not be empty/);
-});
-
-test("documents every checked-in recipe on both website pages", () => {
-  const pages = [join(DEFAULT_RECIPES_ROOT, "..", "..", "docs", "content", "docs", "database-lab.mdx"), join(DEFAULT_RECIPES_ROOT, "..", "..", "docs", "content", "docs", "database-lab.cn.mdx")].map((path) => readFileSync(path, "utf8"));
-
-  for (const recipe of discoverRecipes()) {
-    const entry = `\`${recipe.database}/${recipe.displayVersion}\``;
-    for (const page of pages) assert.ok(page.includes(entry), `missing ${entry} from database lab documentation`);
-  }
 });

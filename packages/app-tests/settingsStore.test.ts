@@ -13,7 +13,6 @@ import {
   EXECUTE_MODE_CURRENT_DEFAULT_VERSION,
   SIDEBAR_BROWSE_OBJECTS_MIGRATION_VERSION,
   getAiProviderPreset,
-  getAiProviderPresetId,
   normalizeAiConfig,
   normalizeEditorSettings,
   useSettingsStore,
@@ -1096,22 +1095,8 @@ test("AI provider presets include common hosted and local providers", () => {
   assert.ok(Object.keys(AI_PROVIDER_PRESETS).indexOf("codex-cli") < Object.keys(AI_PROVIDER_PRESETS).indexOf("pi-agent-cli"));
 });
 
-test("AI partner presets reuse a supported runtime adapter", () => {
-  assert.ok(AI_PROVIDER_PARTNER_PRESETS.length > 0);
-
-  for (const preset of AI_PROVIDER_PARTNER_PRESETS) {
-    assert.equal(preset.provider, "openai-compatible");
-    assert.ok(preset.endpoint.trim());
-    assert.ok(preset.websiteUrl);
-    assert.ok(preset.apiKeyUrl);
-    assert.equal(preset.requiresApiKey, true);
-    if (preset.model) {
-      assert.ok(preset.models?.some(({ name }) => name === preset.model));
-    }
-    assert.equal(getAiProviderPreset(preset.provider, `${preset.endpoint}/`).label, preset.label);
-    assert.equal(getAiProviderPresetId(preset.provider, `${preset.endpoint}/`), preset.id);
-  }
-
+test("no sponsored AI services are offered", () => {
+  assert.deepEqual(AI_PROVIDER_PARTNER_PRESETS, []);
   assert.equal(getAiProviderPreset("openai-compatible", "https://api.example.com/v1").label, "OpenAI Compatible");
 });
 
