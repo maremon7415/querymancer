@@ -14,7 +14,7 @@ This is an early release, so keep a backup before you change important data.
 
 | | |
 | --- | --- |
-| Linux | Works. The Arch package is in daily use; the .deb, .rpm and AppImage carry the same program. |
+| Linux | Works on Arch Linux, where we use it. The .deb, .rpm and AppImage carry the same program, but have had little testing on other systems. |
 | Windows 10 and 11, 64-bit | The installer is built, but nobody has run it on a real Windows computer yet. Please tell us how it goes. |
 | macOS | No build yet. |
 | Tried by us | PostgreSQL, MySQL, SQLite, MongoDB, Redis |

@@ -2,7 +2,7 @@
 #   BUILDDIR=/tmp/querymancer-pkg PKGDEST=../../../target/release/bundle/arch makepkg -f
 pkgname=querymancer
 pkgver=0.6.84
-pkgrel=1
+pkgrel=2
 pkgdesc='Database manager, a fork of DBX'
 arch=(x86_64)
 license=(Apache-2.0)
