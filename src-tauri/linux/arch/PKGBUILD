@@ -4,6 +4,7 @@ pkgname=querymancer
 pkgver=0.6.84
 pkgrel=2
 pkgdesc='Database manager, a fork of DBX'
+url="https://github.com/maremon7415/querymancer"
 arch=(x86_64)
 license=(Apache-2.0)
 depends=(webkit2gtk-4.1 gtk3 libayatana-appindicator)
