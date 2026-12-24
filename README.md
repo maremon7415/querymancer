@@ -38,14 +38,17 @@ It also opens connections saved by DBeaver, Navicat and other tools: choose **Im
 </p>
 
 <details>
-<summary>Supported databases</summary>
+<summary>Supported databases: 89 engines</summary>
 
-MySQL, PostgreSQL, SQLite, Cloudflare D1, Redis, Valkey, MongoDB, DuckDB, ClickHouse, SQL Server, Oracle, Elasticsearch, Easysearch,
-Meilisearch, CouchDB, Qdrant, Milvus, Weaviate, MariaDB, TiDB, OceanBase, openGauss, GaussDB, KWDB, KingbaseES, Vastbase, GoldenDB, Doris,
-SelectDB, StarRocks, Manticore Search, Redshift, DM, TDengine, XuguDB, CockroachDB, Access, HighGo, UXDB and Dolt.
+- **SQL:** MySQL, PostgreSQL, SQL Server, Oracle, MariaDB, Firebird, CockroachDB, DB2, Informix, Cloud Spanner, IRIS, InterSystems Caché, Dolt
+- **Small and embedded:** SQLite, RQLite, Turso, Cloudflare D1, DuckDB, Microsoft Access, H2
+- **Analytics:** Apache Cloudberry, ClickHouse, Databend, Databricks SQL, SAP HANA, Teradata, Vertica, Exasol, Doris, SelectDB, StarRocks, Redshift, Snowflake, Trino, PrestoSQL, Hive, Apache Kyuubi, Apache Impala, Apache Spark, Dremio, BigQuery, Kylin, Apache Ignite
+- **Document and key-value:** Redis, Valkey, MongoDB, Amazon DynamoDB, Elasticsearch, Easysearch, Apache Solr, Apache CouchDB, Meilisearch, Apache HBase, Manticore Search, Cassandra
+- **Graph and vector:** Qdrant, Milvus, Weaviate, ChromaDB, Neo4j, NebulaGraph
+- **Time series:** QuestDB, TDengine, CnosDB, Apache IoTDB, InfluxDB, VictoriaMetrics
+- **Databases from China:** OpenTenBase, TiDB, OceanBase, GoldenDB, TDSQL, PolarDB for MySQL, GreatSQL, GBase, openGauss, GaussDB, KWDB, KingbaseES, HighGo, UXDB, YashanDB, Vastbase, Dameng, Transwarp Inceptor, ArgoDB, SunDB, OSCAR, XuguDB
 
-With a driver that the app downloads when you ask for it: H2, Snowflake, Trino, PrestoSQL, Hive, DB2, Informix, Neo4j, Cassandra, BigQuery,
-Cloud Spanner, Kylin, SunDB, JDBCX and your own JDBC drivers.
+InfluxDB 3 and Apache Ignite 3 have entries of their own. For anything else, use JDBCX or your own JDBC driver. Some engines need a driver, which the app downloads when you ask for it.
 
 </details>
 
